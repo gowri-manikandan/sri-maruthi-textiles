@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import CollectionPage from "@/components/collection/CollectionPage";
+import { countByType, isTowelType, TOWEL_TYPES, typeInfo } from "@/data/products";
+import { alternatesFor, dictionaryFor, fill } from "@/lib/i18n";
+import { isLocale, PUBLISHED_LOCALES } from "@/lib/locales";
+
+/**
+ * /collection/[type] — one towel type. Target of the old
+ * /products?category=…-towels and /checked-cotton-towels URLs. All four types
+ * are always built, so a shared link never 404s; a type with no active
+ * towels shows an empty state and is kept out of search results.
+ */
+type Props = { params: Promise<{ lang: string; type: string }> };
+
+export function generateStaticParams() {
+  return PUBLISHED_LOCALES.flatMap((lang) => TOWEL_TYPES.map((t) => ({ lang, type: t.key })));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, type } = await params;
+  if (!isLocale(lang) || !isTowelType(type)) notFound();
+  const c = dictionaryFor(lang).collectionPage;
+  const info = typeInfo(type);
+  const count = countByType()[type];
+  const title = `${info.plural}, wholesale from Tiruppur`;
+  const counted =
+    count === 1 ? `1 ${info.label.toLowerCase()} towel` : `${count} ${info.plural.toLowerCase()}`;
+  const description = fill(c.typeMetaDescription, { count: counted, description: info.description });
+  return {
+    title,
+    description,
+    alternates: alternatesFor(lang, `/collection/${type}`),
+    openGraph: { title, description, url: `/collection/${type}` },
+    ...(count === 0 && { robots: { index: false, follow: true } }),
+  };
+}
+
+export default async function Page({ params }: Props) {
+  const { lang, type } = await params;
+  if (!isLocale(lang) || !isTowelType(type)) notFound();
+  return <CollectionPage type={type} t={dictionaryFor(lang)} />;
+}

@@ -1,61 +1,42 @@
 import type { MetadataRoute } from "next";
+import { activeTypes } from "@/data/products";
+import { localePath, localesFor } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
 /**
- * Meaningful last modification dates for canonical public pages.
- * Update these dates whenever content on the respective pages is meaningfully changed.
+ * Served at /sitemap.xml. One entry per page per published language, with
+ * hreflang alternates when a page exists in more than one. Update the dates
+ * when a page's content changes meaningfully.
  */
-const LAST_MODIFIED_HOMEPAGE = new Date("2026-10-13");
-const LAST_MODIFIED_PRODUCTS = new Date("2026-10-13");
-const LAST_MODIFIED_WHOLESALE = new Date("2026-10-26");
-const LAST_MODIFIED_CHECKED_TOWELS = new Date("2026-10-26");
-const LAST_MODIFIED_ABOUT_US = new Date("2026-10-27");
+const PAGES: { path: string; lastModified: string; priority: number }[] = [
+  { path: "/", lastModified: "2026-11-17", priority: 1 },
+  { path: "/collection", lastModified: "2026-11-22", priority: 0.9 },
+  /* Types with no active towels are left out: their pages are noindex. */
+  ...activeTypes().map((t) => ({
+    path: `/collection/${t.key}`,
+    lastModified: "2026-11-22",
+    priority: 0.8,
+  })),
+  { path: "/how-to-order", lastModified: "2026-11-17", priority: 0.8 },
+  { path: "/about", lastModified: "2026-11-17", priority: 0.7 },
+];
 
-/**
- * DESIGN_BRIEF.md §6. Served at /sitemap.xml by Next convention.
- *
- * Includes the canonical public routes:
- * 1. Homepage ("/")
- * 2. Products catalogue ("/products")
- * 3. Wholesale landing page ("/wholesale-cotton-towels")
- * 4. Checked towels landing page ("/checked-cotton-towels")
- * 5. About us page ("/about-us")
- *
- * In-page anchors (e.g. #contact, #faq) are not listed because fragments
- * are not separate URLs and search engines ignore them in a sitemap.
- */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: `${SITE_URL}`,
-      lastModified: LAST_MODIFIED_HOMEPAGE,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/products`,
-      lastModified: LAST_MODIFIED_PRODUCTS,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/wholesale-cotton-towels`,
-      lastModified: LAST_MODIFIED_WHOLESALE,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/checked-cotton-towels`,
-      lastModified: LAST_MODIFIED_CHECKED_TOWELS,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/about-us`,
-      lastModified: LAST_MODIFIED_ABOUT_US,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-  ];
+  return PAGES.flatMap((page) => {
+    /* Only languages this page is published in (lib/locales.ts). */
+    const locales = localesFor(page.path);
+    return locales.map((locale) => ({
+      url: `${SITE_URL}${localePath(locale, page.path)}`,
+      lastModified: new Date(page.lastModified),
+      changeFrequency: "monthly" as const,
+      priority: locale === "en" ? page.priority : page.priority - 0.2,
+      ...(locales.length > 1 && {
+        alternates: {
+          languages: Object.fromEntries(
+            locales.map((l) => [l, `${SITE_URL}${localePath(l, page.path)}`]),
+          ),
+        },
+      }),
+    }));
+  });
 }
-

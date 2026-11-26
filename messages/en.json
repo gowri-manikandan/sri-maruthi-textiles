@@ -1,0 +1,205 @@
+{
+  "_status": "final",
+  "meta": {
+    "title": "Sri Maruthi Textiles | Cotton Towel Manufacturer, Tiruppur",
+    "description": "Family-run cotton towel mill in Tiruppur since 2005. Plain, checked, white and kora towels for wholesale buyers in Tamil Nadu and Kerala."
+  },
+  "header": {
+    "wordmark": "Sri Maruthi Textiles",
+    "tagline": "TIRUPPUR · SINCE 2005",
+    "nav": {
+      "collection": "Collection",
+      "about": "About",
+      "order": "How to Order",
+      "contact": "Contact"
+    },
+    "whatsapp": "WhatsApp us",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "eyebrow": "Pallagoundenpalayam, Tiruppur · Since 2005",
+    "title": "Cotton towels, woven by our family since 2005.",
+    "sub": "Plain, checked, white and kora towels for wholesale shops and distributors in Tamil Nadu and Kerala. From our looms straight to your shop.",
+    "cta1": "See the collection",
+    "cta2": "WhatsApp us",
+    "facts": {
+      "designs": "towel designs",
+      "minimum": "10 pcs",
+      "minimumLabel": "minimum per model",
+      "dispatch": "1–2 days",
+      "dispatchLabel": "to dispatch"
+    },
+    "fanLabel": "A spread of our towels",
+    "stamp": "WOVEN IN TIRUPPUR · SINCE 2005 ·",
+    "badge": "888 · 24 × 48 in"
+  },
+  "marquee": [
+    "888 Checked",
+    "73 X 146 Plain",
+    "18001 Kora",
+    "23 X 46 White",
+    "555 Four-Color",
+    "10001 Checked",
+    "15001 Checked",
+    "2001 White",
+    "190 Dual-Tone",
+    "222 Checked"
+  ],
+  "types": {
+    "heading": "What we weave",
+    "sub": "Four kinds of towel, {count} designs. Tap one to see every design in it.",
+    "count": "{count} designs"
+  },
+  "collection": {
+    "heading": "Towels our buyers reorder most",
+    "sub": "Add the ones you want, then send the whole list on WhatsApp in one message.",
+    "seeAll": "See all {count} towels",
+    "filterLabel": "Filter by type",
+    "all": "All towels",
+    "size": "Size: {size}",
+    "add": "Add to enquiry",
+    "added": "Added to enquiry",
+    "emptyType": "None of these are {type}.",
+    "seeType": "See all {type}"
+  },
+  "collectionPage": {
+    "heading": "Our towels",
+    "intro": "Add the towels you want, then send the list on WhatsApp in one message.",
+    "countOne": "1 towel",
+    "countMany": "{count} towels",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "typesLabel": "Towel types",
+    "searchLabel": "Search by model number or size",
+    "searchPlaceholder": "e.g. 888 or 30 X 60",
+    "searchResultsOne": "1 towel matches “{query}”",
+    "searchResultsMany": "{count} towels match “{query}”",
+    "noMatch": "No towels match “{query}”.",
+    "clear": "Clear search",
+    "emptyType": "There are no {type} right now. Have a look at our other towels:",
+    "metaTitle": "Cotton towels: {types}",
+    "metaDescription": "Cotton towels woven at our family mill in Tiruppur: {types}. Add the ones you want and send the list on WhatsApp.",
+    "typeMetaDescription": "{count} woven at our family mill in Tiruppur. {description} Add the ones you want and send the list on WhatsApp."
+  },
+  "close": {
+    "heading": "Look closely",
+    "sub": "A photo only shows so much. Here’s what you’ll notice when you hold one. Hover to look closer.",
+    "items": [
+      {
+        "title": "Even weave",
+        "body": "The same feel in every piece of a lot, and the next lot too.",
+        "alt": "Close view of the 888 check weave"
+      },
+      {
+        "title": "Firm edges",
+        "body": "Side edges woven tight, so they don’t open up after washing.",
+        "alt": "Close view of the woven stripe border on the 73 X 146 towel"
+      },
+      {
+        "title": "Neat ends",
+        "body": "Both ends stitched before packing, with no loose threads.",
+        "alt": "Close view of the red stripe on the 23 X 46 white towel"
+      },
+      {
+        "title": "Colours that stay",
+        "body": "Dyed to hold their colour through regular washing.",
+        "alt": "Close view of the printed motif on the kora towel"
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "heading": "A family mill in Pallagoundenpalayam",
+    "quote": "“I started this mill in 2005 with a few looms. Today we run more than 80 looms with 15 to 20 weavers. My family still works at the mill every day. We check the towels ourselves before they are packed, because a shop owner who trusted us once should be able to trust us every time.”",
+    "signature": "Maruthachala Moorthy, Founder",
+    "photoLabel": "Photo: Maruthachala Moorthy at the mill",
+    "looms": "80+",
+    "loomsLabel": "looms running",
+    "stats": [
+      {
+        "value": "2005",
+        "label": "started"
+      },
+      {
+        "value": "15–20",
+        "label": "weavers"
+      },
+      {
+        "value": "Family",
+        "label": "run, every day"
+      }
+    ],
+    "link": "Read our story"
+  },
+  "order": {
+    "heading": "Ordering is simple",
+    "steps": [
+      {
+        "title": "Tell us what you need",
+        "body": "Call or WhatsApp with the model names and quantities, or ask us to visit your shop."
+      },
+      {
+        "title": "We confirm rate and date",
+        "body": "You get the rate and the dispatch date before anything is packed."
+      },
+      {
+        "title": "We pack and send",
+        "body": "Bales go out by transport within 1–2 days."
+      }
+    ],
+    "pills": [
+      "Minimum 10 pieces per model",
+      "Rate confirmed before dispatch",
+      "Transport across Tamil Nadu and Kerala"
+    ],
+    "link": "Full ordering details"
+  },
+  "towns": {
+    "heading": "Where our towels go",
+    "sub": "We supply wholesalers and shops in these towns and across Tamil Nadu and Kerala.",
+    "list": [
+      "Calicut",
+      "Palakkad",
+      "Coimbatore"
+    ]
+  },
+  "contact": {
+    "heading": "Talk to us",
+    "sub": "The quickest way is WhatsApp. Send a model name or a photo and how many pieces you need. We reply the same day during working hours.",
+    "whatsapp": "WhatsApp {number}",
+    "call": "Call us",
+    "address": "1/37, Gandhi Nagar, Pallagoundenpalayam, Uttukuli (Tk), Tiruppur, Tamil Nadu 638056",
+    "gstin": "GSTIN {gstin}",
+    "form": {
+      "heading": "Or leave your number",
+      "name": "Your name",
+      "phone": "Phone / WhatsApp",
+      "need": "What do you need?",
+      "needPlaceholder": "e.g. 888 checked, 200 pieces",
+      "send": "Send",
+      "sending": "Sending…",
+      "note": "We only use your number to reply to you.",
+      "sent": "Thank you. We will call or message you back.",
+      "failed": "We could not send that just now.",
+      "fallback": "Send it on WhatsApp instead",
+      "needName": "Please tell us your name.",
+      "needPhone": "Please give us a phone or WhatsApp number.",
+      "needNeed": "Please tell us what you need."
+    }
+  },
+  "footer": {
+    "name": "Sri Maruthi Textiles.",
+    "line": "Cotton towels from Pallagoundenpalayam, Tiruppur, since 2005.",
+    "legal": "GSTIN {gstin} · © {year} Sri Maruthi Textiles",
+    "navLabel": "Footer"
+  },
+  "enquiry": {
+    "one": "1 towel in your enquiry",
+    "many": "{count} towels in your enquiry",
+    "clear": "Clear",
+    "send": "Send on WhatsApp"
+  }
+}

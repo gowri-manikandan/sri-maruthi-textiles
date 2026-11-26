@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import StructuredData from "@/components/StructuredData";
+import Collection from "@/components/home/Collection";
+import { CollectionFilterProvider } from "@/components/home/CollectionFilter";
+import Contact from "@/components/home/Contact";
+import Hero from "@/components/home/Hero";
+import HowToOrder from "@/components/home/HowToOrder";
+import LookClosely from "@/components/home/LookClosely";
+import Marquee from "@/components/home/Marquee";
+import Story from "@/components/home/Story";
+import Towns from "@/components/home/Towns";
+import TypeTiles from "@/components/home/TypeTiles";
+import { alternatesFor, dictionaryFor } from "@/lib/i18n";
+import { isLocale, localePath } from "@/lib/locales";
+import { notFound } from "next/navigation";
+
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const t = dictionaryFor(lang);
+  return {
+    title: { absolute: t.meta.title },
+    description: t.meta.description,
+    alternates: alternatesFor(lang, "/"),
+    openGraph: {
+      title: t.meta.title,
+      description: t.meta.description,
+      url: localePath(lang, "/"),
+    },
+    twitter: { title: t.meta.title, description: t.meta.description },
+  };
+}
+
+export default async function HomePage({ params }: Props) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const t = dictionaryFor(lang);
+
+  return (
+    <>
+      <StructuredData description={t.meta.description} />
+      <Hero lang={lang} t={t.hero} />
+      <Marquee names={t.marquee} />
+      <TypeTiles lang={lang} t={t.types} />
+      <CollectionFilterProvider>
+        <Collection lang={lang} t={t.collection} />
+      </CollectionFilterProvider>
+      <LookClosely t={t.close} />
+      <Story lang={lang} t={t.story} />
+      <HowToOrder lang={lang} t={t.order} />
+      <Towns t={t.towns} />
+      <Contact t={t.contact} />
+    </>
+  );
+}
