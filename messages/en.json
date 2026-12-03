@@ -84,6 +84,22 @@
     "metaDescription": "Cotton towels woven at our family mill in Tiruppur: {types}. Add the ones you want and send the list on WhatsApp.",
     "typeMetaDescription": "{count} woven at our family mill in Tiruppur. {description} Add the ones you want and send the list on WhatsApp."
   },
+  "towelPage": {
+    "typeEyebrow": "{type} towel",
+    "askWhatsApp": "Ask about this towel on WhatsApp",
+    "share": "Share this towel",
+    "copied": "Link copied",
+    "colours": "Colours",
+    "photosLabel": "Photos of this towel",
+    "photoFolded": "folded",
+    "photoFlat": "laid flat",
+    "photoCloseUp": "close-up",
+    "showPhoto": "Show photo: {label}",
+    "related": "More {type}",
+    "seeAllType": "See all {type}",
+    "metaSuffix": "Add it to your enquiry or ask us for rates on WhatsApp.",
+    "ogAlt": "{name}, {size}, folded"
+  },
   "close": {
     "heading": "Look closely",
     "sub": "A photo only shows so much. Here’s what you’ll notice when you hold one. Hover to look closer.",

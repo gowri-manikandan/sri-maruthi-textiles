@@ -29,6 +29,11 @@ export type Towel = {
   size: string;
   blend: string;
   colours: string[];
+  /**
+   * Set to true once Sridevi confirms this model's colour list. Until then
+   * the towel page does not show colours (decided 2026-11-22).
+   */
+  coloursConfirmed?: boolean;
   images: { folded: string; flat?: string; closeUp?: string };
   /** One sentence on how the towel looks; feeds `description`. */
   look: string;
@@ -477,7 +482,9 @@ const INPUT: TowelInput[] = [
 export const TOWELS: Towel[] = INPUT.map((t) => ({
   ...t,
   active: t.active ?? true,
-  description: `Size: ${t.size} · ${t.look} · ${t.blend}`,
+  /* The look sentence ends with a full stop; drop it here so the joined line
+     does not read "border. · 80% cotton". */
+  description: `Size: ${t.size} · ${t.look.replace(/\.$/, "")} · ${t.blend}`,
 }));
 
 /* Guard against the id collisions this file exists to avoid. */
@@ -617,3 +624,27 @@ export function matchesTowelSearch(towel: Towel, rawQuery: string): boolean {
   const haystack = `${compact} ${compact.replace(/(\d)x(\d)/g, "$1$2")}`;
   return query.split(" ").every((word) => haystack.includes(word));
 }
+
+/** Public path of a towel's own page. */
+export function towelPath(towel: Towel): string {
+  return `/towels/${towel.slug}`;
+}
+
+/**
+ * Other active towels of the same type for "More … towels", popular ones
+ * first. Empty when the towel is the only one of its type.
+ */
+export function relatedTowels(towel: Towel, limit = 4): Towel[] {
+  return TOWELS_BY_POPULARITY.filter((t) => t.type === towel.type && t.id !== towel.id).slice(0, limit);
+}
+
+/** Photos to show on a towel page, folded first; extra shots only if added. */
+export function towelPhotos(towel: Towel): { src: string; kind: "folded" | "flat" | "closeUp" }[] {
+  const photos: { src: string; kind: "folded" | "flat" | "closeUp" }[] = [
+    { src: towel.images.folded, kind: "folded" },
+  ];
+  if (towel.images.flat) photos.push({ src: towel.images.flat, kind: "flat" });
+  if (towel.images.closeUp) photos.push({ src: towel.images.closeUp, kind: "closeUp" });
+  return photos;
+}
+

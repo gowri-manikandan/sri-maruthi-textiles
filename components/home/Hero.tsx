@@ -86,7 +86,6 @@ export default function Hero({ lang, t }: Props) {
               alt={FAN_ALT[i]}
               width={400}
               height={500}
-              priority={i === 3}
               sizes="(min-width: 1240px) 260px, (min-width: 960px) 20vw, 42vw"
               className="block aspect-[4/5] w-full object-contain"
             />

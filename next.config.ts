@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { NextConfig } from "next";
+import { TOWELS } from "./data/products";
 
 const nextConfig: NextConfig = {
   /* Pin the workspace root — a stray package-lock.json in the user's home
@@ -45,6 +46,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/about-us", destination: "/about", permanent: true },
+
+      /* Switched-off towels (active: false in data/products.ts): links the
+         team already shared go to the towel's type page instead of a "not
+         found" page (decided 2026-12-02). Temporary, so it lifts as soon as
+         the towel is switched back on. */
+      ...TOWELS.filter((t) => !t.active).map((t) => ({
+        source: `/towels/${t.slug}`,
+        destination: `/collection/${t.type}`,
+        permanent: false,
+      })),
     ];
   },
 };

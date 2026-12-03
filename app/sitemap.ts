@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { activeTypes } from "@/data/products";
+import { ACTIVE_TOWELS, activeTypes, towelPath } from "@/data/products";
 import { localePath, localesFor } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
@@ -16,6 +16,12 @@ const PAGES: { path: string; lastModified: string; priority: number }[] = [
     path: `/collection/${t.key}`,
     lastModified: "2026-11-22",
     priority: 0.8,
+  })),
+  /* One page per active towel (English only for now). */
+  ...ACTIVE_TOWELS.map((towel) => ({
+    path: towelPath(towel),
+    lastModified: "2026-12-02",
+    priority: 0.6,
   })),
   { path: "/how-to-order", lastModified: "2026-11-17", priority: 0.8 },
   { path: "/about", lastModified: "2026-11-17", priority: 0.7 },

@@ -81,7 +81,7 @@ export default function Navbar({ lang, t }: Props) {
               alt=""
               width={50}
               height={44}
-              priority
+              loading="eager"
               style={{ height: 44, width: "auto" }}
             />
           ) : (

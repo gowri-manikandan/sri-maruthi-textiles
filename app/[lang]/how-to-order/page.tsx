@@ -334,7 +334,8 @@ export default function WholesaleLandingPage() {
               src="/images/hero.jpg"
               alt="woven cotton blend towels in Tiruppur textile mill"
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               quality={85}
               className="object-cover object-[75%_center] sm:object-[70%_center] lg:object-[right_center] select-none opacity-40 lg:opacity-50"
             />

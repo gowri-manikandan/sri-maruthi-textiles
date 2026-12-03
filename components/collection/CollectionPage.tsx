@@ -4,7 +4,7 @@ import CollectionBrowser from "@/components/collection/CollectionBrowser";
 import TypeChips from "@/components/collection/TypeChips";
 import Contact from "@/components/home/Contact";
 import JsonLd from "@/components/JsonLd";
-import { activeTypes, ACTIVE_TOWELS, countByType, typeInfo, type TowelType } from "@/data/products";
+import { activeTypes, ACTIVE_TOWELS, countByType, towelPath, typeInfo, type TowelType } from "@/data/products";
 import { fill, type Dictionary } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
@@ -53,6 +53,7 @@ export default function CollectionPage({ type, t }: Props) {
           "@type": "ListItem",
           position: i + 1,
           name: towel.name,
+          url: `${SITE_URL}${towelPath(towel)}`,
           description: towel.description,
           image: `${SITE_URL}${towel.images.folded}`,
         })),
