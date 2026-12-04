@@ -1,5 +1,5 @@
 {
-  "_status": "needs native review — only the hero lines are translated, from docs/redesign/mockup/homepage-mockup.dc.html; everything else falls back to English",
+  "_status": "needs native review — only the hero lines are translated, from docs/redesign/mockup/homepage-mockup.dc.html; everything else falls back to English. NOTE 2026-12-04: hero.title and hero.sub must be re-translated from the new English. The towels are woven by outside weavers who weave only for the business, not by the family on its own looms; these lines still say 'woven by our family' and 'from our looms'.",
   "hero": {
     "title": "2005 മുതൽ ഞങ്ങളുടെ കുടുംബം നെയ്യുന്ന കോട്ടൺ ടവലുകൾ.",
     "sub": "തമിഴ്നാട്ടിലെയും കേരളത്തിലെയും മൊത്തവ്യാപാരികൾക്കും കടകൾക്കും പ്ലെയിൻ, ചെക്ക്, വെള്ള, കോറ ടവലുകൾ. ഞങ്ങളുടെ തറികളിൽ നിന്ന് നേരിട്ട് നിങ്ങളുടെ കടയിലേക്ക്.",

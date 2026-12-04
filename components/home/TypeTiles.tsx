@@ -7,7 +7,7 @@ import { pageHref, type Locale } from "@/lib/locales";
 type Props = { lang: Locale; t: Dictionary["types"] };
 
 /**
- * "What we weave" — spec section 4. Four tiles whose counts come from the
+ * "What we make" — spec section 4. Four tiles whose counts come from the
  * data. Each tile links to its type page (/collection/plain …), which lists
  * every towel of that type; the homepage list below only shows the popular
  * ones, so filtering it would not match the count on the tile.

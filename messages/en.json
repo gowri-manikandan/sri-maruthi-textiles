@@ -28,8 +28,8 @@
   },
   "hero": {
     "eyebrow": "Pallagoundenpalayam, Tiruppur · Since 2005",
-    "title": "Cotton towels, woven by our family since 2005.",
-    "sub": "Plain, checked, white and kora towels for wholesale shops and distributors in Tamil Nadu and Kerala. From our looms straight to your shop.",
+    "title": "Cotton towels from our family, since 2005.",
+    "sub": "Plain, checked, white and kora towels for wholesale shops and distributors in Tamil Nadu and Kerala. From our weavers straight to your shop.",
     "cta1": "See the collection",
     "cta2": "WhatsApp us",
     "facts": {
@@ -56,7 +56,7 @@
     "222 Checked"
   ],
   "types": {
-    "heading": "What we weave",
+    "heading": "What we make",
     "sub": "Four kinds of towel, {count} designs. Tap one to see every design in it.",
     "count": "{count} designs"
   },
@@ -88,8 +88,8 @@
     "clear": "Clear search",
     "emptyType": "There are no {type} right now. Have a look at our other towels:",
     "metaTitle": "Cotton towels: {types}",
-    "metaDescription": "Cotton towels woven at our family mill in Tiruppur: {types}. Add the ones you want and send the list on WhatsApp.",
-    "typeMetaDescription": "{count} woven at our family mill in Tiruppur. {description} Add the ones you want and send the list on WhatsApp."
+    "metaDescription": "Cotton towels from our family mill in Tiruppur: {types}. Add the ones you want and send the list on WhatsApp.",
+    "typeMetaDescription": "{count} from our family mill in Tiruppur. {description} Add the ones you want and send the list on WhatsApp."
   },
   "towelPage": {
     "typeEyebrow": "{type} towel",
@@ -156,6 +156,44 @@
       }
     ],
     "link": "Read our story"
+  },
+  "aboutPage": {
+    "heading": "About Sri Maruthi Textiles",
+    "intro": "A family-run cotton towel mill in Pallagoundenpalayam, Tiruppur, since 2005. Over 20 years of making cotton towels for shops and wholesalers in Tamil Nadu and Kerala.",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "howHeading": "How we work",
+    "how": [
+      {
+        "title": "Weavers who work only for us",
+        "body": "We give our weavers the yarn and the design, and they weave each towel to our requirement on power looms. They weave only for us, and most have worked with us from the start."
+      },
+      {
+        "title": "Flat-woven cotton towels",
+        "body": "Plain, checked and white towels in 80% cotton · 20% polyester, and kora towels in 85% cotton · 15% polyester."
+      },
+      {
+        "title": "Checked before packing",
+        "body": "The family checks the towels before they are packed, so every lot matches the one before it."
+      },
+      {
+        "title": "Rate and date first",
+        "body": "You get the rate and the dispatch date before anything is packed."
+      },
+      {
+        "title": "Sent your way",
+        "body": "Packed in bales and booked with the transport company you choose, within {dispatch}."
+      }
+    ],
+    "galleryHeading": "From our weavers",
+    "photos": {
+      "yarn": "Yarn cones ready for weaving",
+      "checked": "888 White Checked Bath Towel, folded",
+      "plain": "73 X 146 Plain Bath Towel, folded",
+      "white": "23 X 46 White Bath Towel, folded"
+    },
+    "metaTitle": "About us",
+    "metaDescription": "A family-run cotton towel mill in Pallagoundenpalayam, Tiruppur, since 2005. Over 20 years of making cotton towels, woven by weavers who work only for us and checked before they are packed."
   },
   "order": {
     "heading": "Ordering is simple",

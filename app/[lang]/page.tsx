@@ -8,6 +8,7 @@ import HowToOrder from "@/components/home/HowToOrder";
 import LookClosely from "@/components/home/LookClosely";
 import Marquee from "@/components/home/Marquee";
 import Story from "@/components/home/Story";
+import { FOUNDER_PHOTO } from "@/data/about";
 import Towns from "@/components/home/Towns";
 import TypeTiles from "@/components/home/TypeTiles";
 import { alternatesFor, dictionaryFor } from "@/lib/i18n";
@@ -48,7 +49,7 @@ export default async function HomePage({ params }: Props) {
         <Collection lang={lang} t={t.collection} />
       </CollectionFilterProvider>
       <LookClosely t={t.close} />
-      <Story lang={lang} t={t.story} />
+      <Story lang={lang} t={t.story} photoAlt={t.aboutPage.photos[FOUNDER_PHOTO.captionKey]} />
       <HowToOrder lang={lang} t={t.order} terms={t.terms} />
       <Towns t={t.towns} />
       <Contact t={t.contact} />

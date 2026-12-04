@@ -1,5 +1,5 @@
 {
-  "_status": "needs native review — only the hero lines are translated, from docs/redesign/mockup/homepage-mockup.dc.html; everything else falls back to English",
+  "_status": "needs native review — only the hero lines are translated, from docs/redesign/mockup/homepage-mockup.dc.html; everything else falls back to English. NOTE 2026-12-04: hero.title and hero.sub must be re-translated from the new English. The towels are woven by outside weavers who weave only for the business, not by the family on its own looms; these lines still say 'woven by our family' and 'from our looms'.",
   "hero": {
     "title": "2005 முதல் எங்கள் குடும்பம் நெய்யும் பருத்தி துண்டுகள்.",
     "sub": "தமிழ்நாடு மற்றும் கேரளாவில் உள்ள மொத்த வியாபாரிகளுக்கும் கடைகளுக்கும் பிளைன், செக்டு, வெள்ளை மற்றும் கோரா துண்டுகள். எங்கள் தறிகளிலிருந்து நேரடியாக உங்கள் கடைக்கு.",
