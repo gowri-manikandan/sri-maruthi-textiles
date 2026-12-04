@@ -16,6 +16,7 @@ export default function SiteFooter({ lang, t, nav }: Props) {
     { label: nav.about, href: pageHref(lang, "/about") },
     { label: nav.order, href: pageHref(lang, "/how-to-order") },
     { label: nav.contact, href: `${pageHref(lang, "/")}#contact` },
+    { label: t.privacy, href: pageHref(lang, "/privacy") },
   ];
 
   return (

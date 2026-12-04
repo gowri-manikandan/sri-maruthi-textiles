@@ -25,6 +25,7 @@ const PAGES: { path: string; lastModified: string; priority: number }[] = [
   })),
   { path: "/how-to-order", lastModified: "2026-12-04", priority: 0.8 },
   { path: "/about", lastModified: "2026-12-04", priority: 0.7 },
+  { path: "/privacy", lastModified: "2026-12-04", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

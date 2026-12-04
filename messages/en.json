@@ -283,6 +283,43 @@
     "metaTitle": "How to order",
     "metaDescription": "Minimum order {minimum}. Rates confirmed before packing, dispatch within {dispatch} by the transport you choose. Wholesale cotton towels from Tiruppur."
   },
+  "privacyPage": {
+    "heading": "Privacy note",
+    "intro": "What we keep when you contact us, and how to have it deleted.",
+    "updated": "Last updated 4 December 2026",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "sections": [
+      {
+        "title": "What you send us",
+        "body": "When you message us on WhatsApp, call us, email us or use the form on this website, we get your name, your phone number and what you need. The form on this website is sent to our email inbox."
+      },
+      {
+        "title": "Enquiries and one-time orders",
+        "body": "We use your details only to reply to you and to fill your order. If you are only asking, or you order from us once, we don’t keep your details: we delete your messages once the enquiry or order is done."
+      },
+      {
+        "title": "Regular customers",
+        "body": "If you keep ordering from us, we keep your contact details so we can take your next order quickly."
+      },
+      {
+        "title": "Orders and invoices",
+        "body": "When we book your bales, the transport company you choose gets the delivery name, address and phone number. Your invoice details are kept in our billing software, separately from your messages."
+      },
+      {
+        "title": "On this website",
+        "body": "This website does not use cookies or tracking. The towels you add to your enquiry are saved only in your own browser, so the list stays while you move between pages. We only see it when you send it to us."
+      },
+      {
+        "title": "Deleting your details",
+        "body": "Message us on WhatsApp and we will delete your messages and contact details. Invoices for orders already placed stay in our billing records."
+      }
+    ],
+    "deleteCta": "WhatsApp us to delete your details",
+    "deleteMessage": "Hello Sri Maruthi Textiles, please delete my messages and contact details.",
+    "metaTitle": "Privacy note",
+    "metaDescription": "What Sri Maruthi Textiles keeps when you contact us, and how to have it deleted: just message us on WhatsApp."
+  },
   "towns": {
     "heading": "Where our towels go",
     "sub": "We supply wholesalers and shops in these towns and across Tamil Nadu and Kerala.",
@@ -320,12 +357,22 @@
     "name": "Sri Maruthi Textiles.",
     "line": "Cotton towels from Pallagoundenpalayam, Tiruppur, since 2005.",
     "legal": "GSTIN {gstin} · © {year} Sri Maruthi Textiles",
-    "navLabel": "Footer"
+    "navLabel": "Footer",
+    "privacy": "Privacy"
   },
   "enquiry": {
     "one": "1 towel in your enquiry",
     "many": "{count} towels in your enquiry",
     "clear": "Clear",
     "send": "Send on WhatsApp"
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "eyebrow": "Page not found",
+    "heading": "We couldn’t find that page",
+    "body": "The link may be old or mistyped. Every towel we make is in the collection, or message us and we will help you find it.",
+    "collection": "See our towels",
+    "home": "Go to the homepage",
+    "whatsapp": "WhatsApp us"
   }
 }
