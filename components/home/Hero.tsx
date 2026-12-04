@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { ArrowIcon } from "@/components/Icons";
 import { getTowel, HERO_TOWEL_IDS, TOWEL_COUNT } from "@/data/products";
-import type { Dictionary } from "@/lib/i18n";
+import { fill, type Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/locales";
 import { contact, whatsappHref } from "@/lib/site";
 
-type Props = { lang: Locale; t: Dictionary["hero"] };
+type Props = { lang: Locale; t: Dictionary["hero"]; terms: Dictionary["terms"] };
 
 /* Position of each fanned card, in the mockup's order: kora, white, plain,
    checked. `r` is the resting rotation; the delays stagger the deal-in and
@@ -25,7 +25,7 @@ const FAN_ALT = [
 ];
 
 /** Hero — spec section 2. The page's only H1 lives here. */
-export default function Hero({ lang, t }: Props) {
+export default function Hero({ lang, t, terms }: Props) {
   const towels = HERO_TOWEL_IDS.map((id) => getTowel(id)!);
   const titleSize =
     lang === "en" ? "clamp(42px, 5.2vw, 68px)" : "clamp(32px, 3.8vw, 48px)";
@@ -65,8 +65,8 @@ export default function Hero({ lang, t }: Props) {
         </div>
         <dl className="rise d5 m-0 mt-3 flex flex-wrap border-t border-rule pt-6">
           <Fact value={String(TOWEL_COUNT)} label={t.facts.designs} />
-          <Fact value={t.facts.minimum} label={t.facts.minimumLabel} />
-          <Fact value={t.facts.dispatch} label={t.facts.dispatchLabel} last />
+          <Fact value={fill(t.facts.minimum, terms)} label={t.facts.minimumLabel} />
+          <Fact value={fill(t.facts.dispatch, terms)} label={t.facts.dispatchLabel} last />
         </dl>
       </div>
 

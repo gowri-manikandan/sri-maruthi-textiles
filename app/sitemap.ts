@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/site";
  * when a page's content changes meaningfully.
  */
 const PAGES: { path: string; lastModified: string; priority: number }[] = [
-  { path: "/", lastModified: "2026-11-17", priority: 1 },
+  { path: "/", lastModified: "2026-12-04", priority: 1 },
   { path: "/collection", lastModified: "2026-11-22", priority: 0.9 },
   /* Types with no active towels are left out: their pages are noindex. */
   ...activeTypes().map((t) => ({
@@ -20,10 +20,10 @@ const PAGES: { path: string; lastModified: string; priority: number }[] = [
   /* One page per active towel (English only for now). */
   ...ACTIVE_TOWELS.map((towel) => ({
     path: towelPath(towel),
-    lastModified: "2026-12-02",
+    lastModified: "2026-12-04",
     priority: 0.6,
   })),
-  { path: "/how-to-order", lastModified: "2026-11-17", priority: 0.8 },
+  { path: "/how-to-order", lastModified: "2026-12-04", priority: 0.8 },
   { path: "/about", lastModified: "2026-11-17", priority: 0.7 },
 ];
 

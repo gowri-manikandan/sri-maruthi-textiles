@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title:
       "About Us — Cotton Towel Manufacturer in Tiruppur | Sri Maruthi Textiles",
     description:
-      "Direct cotton towel manufacturer in Tiruppur, Tamil Nadu, India. Over 20 years weaving plain, checked, white, and kora cotton blend towels with verified low MOQ, direct mill pricing, and 1–2 days dispatch.",
+      "Direct cotton towel manufacturer in Tiruppur, Tamil Nadu, India. Over 20 years weaving plain, checked, white, and kora cotton blend towels with a 100-piece minimum order, direct mill pricing, and 3–4 days dispatch.",
     url: "/about",
     images: [
       {
@@ -661,10 +661,7 @@ export default function AboutUsPage() {
                     Minimum Order Quantity (MOQ)
                   </span>
                   <p className="font-medium text-[#29251F] mt-1.5 leading-snug">
-                    10 to 20 pieces per model for standard catalogue stock.
-                  </p>
-                  <p className="text-[12px] text-[#29251F]/70 mt-1">
-                    Enables retailers to evaluate quality and test sell-through.
+                    100 pieces.
                   </p>
                 </div>
 
@@ -673,7 +670,7 @@ export default function AboutUsPage() {
                     Fast Dispatch Timeline
                   </span>
                   <p className="font-medium text-[#40572D] mt-1.5 leading-snug">
-                    Most orders dispatched in 1 to 2 days directly from Tiruppur.
+                    Orders dispatched within 3 to 4 days by the transport you choose.
                   </p>
                   <p className="text-[12px] text-[#29251F]/70 mt-1">
                     Dates confirmed at the time of order booking.
@@ -700,7 +697,7 @@ export default function AboutUsPage() {
                     Percentage advance, balance due on dispatch.
                   </p>
                   <p className="text-[12px] text-[#29251F]/70 mt-1">
-                    Sample kit available upon request (chargeable).
+                    Samples on request (chargeable; you pay the courier).
                   </p>
                 </div>
               </div>

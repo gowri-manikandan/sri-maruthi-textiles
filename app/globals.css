@@ -307,6 +307,12 @@
   }
 }
 
+/* A How to Order term opened by its own link (/how-to-order#samples). */
+.term:target {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-zari) 35%, transparent);
+}
+
 /* --- Forms --------------------------------------------------------------- */
 @utility field {
   width: 100%;

@@ -1,9 +1,15 @@
 import Link from "next/link";
 import { BaleIcon, CalendarCheckIcon, WhatsAppIcon } from "@/components/Icons";
-import type { Dictionary } from "@/lib/i18n";
+import { fill, type Dictionary } from "@/lib/i18n";
 import { pageHref, type Locale } from "@/lib/locales";
 
-type Props = { lang: Locale; t: Dictionary["order"] };
+type Props = {
+  lang: Locale;
+  t: Dictionary["order"];
+  terms: Dictionary["terms"];
+  /** False on /how-to-order itself, where a link to the same page makes no sense. */
+  showLink?: boolean;
+};
 
 const STEP_STYLE = [
   { bg: "#1A1714", fg: "#F8F4EA", Icon: WhatsAppIcon },
@@ -14,9 +20,10 @@ const STEP_STYLE = [
 /**
  * "Ordering is simple" — spec section 8. Three steps joined by an animated
  * dashed gold thread, info pills, and a link to the full page.
- * TODO: confirm MOQ and dispatch time.
+ * Minimum order and dispatch time come from `terms` in messages/en.json
+ * (confirmed 2026-12-04), so every page states the same numbers.
  */
-export default function HowToOrder({ lang, t }: Props) {
+export default function HowToOrder({ lang, t, terms, showLink = true }: Props) {
   return (
     <section id="order" className="bg-band py-[104px]">
       <div className="wrap">
@@ -53,7 +60,7 @@ export default function HowToOrder({ lang, t }: Props) {
                     <Icon size={26} />
                   </span>
                   <h3 className="font-serif mb-0 mt-1.5 text-2xl font-medium text-ink">{step.title}</h3>
-                  <p className="m-0 text-text-soft">{step.body}</p>
+                  <p className="m-0 text-text-soft">{fill(step.body, terms)}</p>
                 </li>
               );
             })}
@@ -65,15 +72,17 @@ export default function HowToOrder({ lang, t }: Props) {
               key={pill}
               className="rounded-pill border border-[#E3DACA] bg-white px-[18px] py-2.5 text-[15px] font-medium"
             >
-              {pill}
+              {fill(pill, terms)}
             </span>
           ))}
+          {showLink && (
           <Link
             href={pageHref(lang, "/how-to-order")}
             className="inline-flex min-h-11 items-center px-1.5 text-[15px] font-semibold text-ink hover:text-gold"
           >
             {t.link} →
           </Link>
+          )}
         </div>
       </div>
     </section>

@@ -4,6 +4,13 @@
     "title": "Sri Maruthi Textiles | Cotton Towel Manufacturer, Tiruppur",
     "description": "Family-run cotton towel mill in Tiruppur since 2005. Plain, checked, white and kora towels for wholesale buyers in Tamil Nadu and Kerala."
   },
+  "terms": {
+    "minimum": "100 pieces",
+    "minimumShort": "100 pcs",
+    "dispatch": "3 to 4 days",
+    "dispatchShort": "3–4 days",
+    "hours": "9:30 am to 5:30 pm, five days a week"
+  },
   "header": {
     "wordmark": "Sri Maruthi Textiles",
     "tagline": "TIRUPPUR · SINCE 2005",
@@ -27,9 +34,9 @@
     "cta2": "WhatsApp us",
     "facts": {
       "designs": "towel designs",
-      "minimum": "10 pcs",
-      "minimumLabel": "minimum per model",
-      "dispatch": "1–2 days",
+      "minimum": "{minimumShort}",
+      "minimumLabel": "minimum order",
+      "dispatch": "{dispatchShort}",
       "dispatchLabel": "to dispatch"
     },
     "fanLabel": "A spread of our towels",
@@ -155,7 +162,7 @@
     "steps": [
       {
         "title": "Tell us what you need",
-        "body": "Call or WhatsApp with the model names and quantities, or ask us to visit your shop."
+        "body": "Call or WhatsApp with the model names and quantities. Where possible, we can also visit your shop."
       },
       {
         "title": "We confirm rate and date",
@@ -163,15 +170,80 @@
       },
       {
         "title": "We pack and send",
-        "body": "Bales go out by transport within 1–2 days."
+        "body": "We book your bales with the transport you choose, within {dispatch}."
       }
     ],
     "pills": [
-      "Minimum 10 pieces per model",
+      "Minimum order {minimum}",
       "Rate confirmed before dispatch",
       "Transport across Tamil Nadu and Kerala"
     ],
     "link": "Full ordering details"
+  },
+  "howToOrderPage": {
+    "heading": "How to order",
+    "intro": "Send us the towels and quantities you need. We confirm the rate and the dispatch date before anything is packed.",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "termsHeading": "Order terms",
+    "termsSub": "Everything you need to know before you order.",
+    "terms": [
+      {
+        "id": "minimum-order",
+        "title": "Minimum order",
+        "body": "{minimum}. Tell us the models and quantities you need, and we will confirm what works."
+      },
+      {
+        "id": "rates",
+        "title": "Rates",
+        "body": "We confirm the rate for your quantity before anything is packed."
+      },
+      {
+        "id": "payment",
+        "title": "Payment",
+        "body": "A percentage in advance, and the balance on dispatch. We confirm the advance when we quote."
+      },
+      {
+        "id": "dispatch",
+        "title": "Dispatch",
+        "body": "Within {dispatch} of confirming your order."
+      },
+      {
+        "id": "transport",
+        "title": "Transport",
+        "body": "We book your bales with the transport company you choose. You pay the transport charges."
+      },
+      {
+        "id": "areas",
+        "title": "Where we supply",
+        "body": "Tamil Nadu and Kerala. Outside these states? Ask us and we will tell you what is possible."
+      },
+      {
+        "id": "samples",
+        "title": "Samples",
+        "body": "Sent on request. Samples are chargeable, and you pay the courier charges."
+      },
+      {
+        "id": "shop-visits",
+        "title": "Shop visits",
+        "body": "Where possible, we can visit your shop. Ask us when you call or message."
+      },
+      {
+        "id": "working-hours",
+        "title": "Working hours",
+        "body": "{hours}."
+      },
+      {
+        "id": "larger-orders",
+        "title": "Different sizes or colours",
+        "body": "Need a different size or colour? For larger orders, ask us."
+      }
+    ],
+    "buildHeading": "Building an order?",
+    "buildBody": "Add the towels you want to your enquiry from the collection, then send the whole list on WhatsApp in one message.",
+    "buildCta": "See our towels",
+    "metaTitle": "How to order",
+    "metaDescription": "Minimum order {minimum}. Rates confirmed before packing, dispatch within {dispatch} by the transport you choose. Wholesale cotton towels from Tiruppur."
   },
   "towns": {
     "heading": "Where our towels go",

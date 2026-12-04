@@ -114,7 +114,7 @@ export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary })
             <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
               {t.order.pills.map((pill) => (
                 <li key={pill} className="rounded-pill border border-[#E3DACA] bg-white px-[18px] py-2.5 text-[15px] font-medium">
-                  {pill}
+                  {fill(pill, t.terms)}
                 </li>
               ))}
             </ul>

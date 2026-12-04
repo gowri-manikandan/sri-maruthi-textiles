@@ -41,7 +41,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <StructuredData description={t.meta.description} />
-      <Hero lang={lang} t={t.hero} />
+      <Hero lang={lang} t={t.hero} terms={t.terms} />
       <Marquee names={t.marquee} />
       <TypeTiles lang={lang} t={t.types} />
       <CollectionFilterProvider>
@@ -49,7 +49,7 @@ export default async function HomePage({ params }: Props) {
       </CollectionFilterProvider>
       <LookClosely t={t.close} />
       <Story lang={lang} t={t.story} />
-      <HowToOrder lang={lang} t={t.order} />
+      <HowToOrder lang={lang} t={t.order} terms={t.terms} />
       <Towns t={t.towns} />
       <Contact t={t.contact} />
     </>
