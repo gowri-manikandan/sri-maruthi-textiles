@@ -47,6 +47,14 @@ const nextConfig: NextConfig = {
       },
       { source: "/about-us", destination: "/about", permanent: true },
 
+      /* Renamed towels: the old page address keeps working. "3060 NIS" was
+         renamed "30 X 60 NIS" on 2026-12-08. */
+      {
+        source: "/towels/3060-nis-checked",
+        destination: "/towels/30x60-nis-checked",
+        permanent: true,
+      },
+
       /* Switched-off towels (active: false in data/products.ts): links the
          team already shared go to the towel's type page instead of a "not
          found" page (decided 2026-12-02). Temporary, so it lifts as soon as

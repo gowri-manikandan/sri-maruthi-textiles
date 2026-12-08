@@ -17,9 +17,10 @@
  * Popular (shown on the homepage), confirmed 2026-12-08: 73 X 146 plain,
  * 120 checked, 150 checked and 30 X 60 white.
  *
- * TODO (Sridevi to confirm): the colour list per model, and the two
- * black-check photos (3060 and 70 X 140) that were shot on a grey background
- * and need reshooting on white.
+ * Colours: the old catalogue's lists, confirmed as they are 2026-12-08.
+ *
+ * TODO: the two black-check photos (30 X 60 black and 70 X 140) were shot on a grey
+ * background and need reshooting on white.
  */
 
 import en from "../messages/en.json";
@@ -33,12 +34,8 @@ export type Towel = {
   type: TowelType;
   size: string;
   blend: string;
+  /** Shown on the towel page and matched by search. */
   colours: string[];
-  /**
-   * Set to true once Sridevi confirms this model's colour list. Until then
-   * the towel page does not show colours (decided 2026-11-22).
-   */
-  coloursConfirmed?: boolean;
   images: { folded: string; flat?: string; closeUp?: string };
   /** One sentence on how the towel looks; feeds `description`. */
   look: string;
@@ -71,11 +68,14 @@ export const TOWEL_TYPES: TowelTypeInfo[] = [
 const BLEND_80_20 = "80% cotton · 20% polyester";
 const BLEND_85_15 = "85% cotton · 15% polyester";
 
-/* TODO: colours per model still to be confirmed. These are the lists the old
-   catalogue carried. */
-const SIX = ["Red", "Maroon", "Olive Green", "Navy Blue", "Cyan", "Blue"];
-const SEVEN = [...SIX, "Violet"];
-const FIVE = ["Red", "Maroon", "Olive Green", "Navy Blue", "Cyan"];
+/* Colours per model, confirmed by the owner 2026-12-08. "Cyan Blue" is one
+   colour, as is "Royal Blue". */
+const FOUR = ["Red", "Maroon", "Olive Green", "Navy Blue"];
+const FIVE = [...FOUR, "Cyan Blue"];
+const FIVE_VIOLET = [...FIVE, "Violet"];
+const FIVE_ROYAL_VIOLET = [...FIVE, "Royal Blue", "Violet"];
+/* 190 is woven in two colours; each entry is one pair. */
+const DUAL_TONE = ["Red / Royal Blue", "Maroon / Cyan Blue", "Olive Green / Violet", "Navy Blue / Rose"];
 
 type TowelInput = Omit<Towel, "description" | "active"> & { active?: boolean };
 
@@ -88,7 +88,7 @@ const INPUT: TowelInput[] = [
     type: "plain",
     size: "26 × 52 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-pl-73146.webp" },
     look: "Solid colour with a narrow white stripe border at each end.",
     popular: true,
@@ -100,7 +100,7 @@ const INPUT: TowelInput[] = [
     type: "plain",
     size: "22 × 44 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FOUR,
     images: { folded: "/images/products/smt-pl-4590.webp" },
     look: "A compact solid-colour towel with a white stripe border.",
   },
@@ -111,7 +111,7 @@ const INPUT: TowelInput[] = [
     type: "plain",
     size: "24 × 48 in",
     blend: BLEND_80_20,
-    colours: SEVEN,
+    colours: FIVE_VIOLET,
     images: { folded: "/images/products/smt-pl-70.webp" },
     look: "Solid colour with flat woven borders at both ends.",
   },
@@ -122,7 +122,7 @@ const INPUT: TowelInput[] = [
     type: "plain",
     size: "26 × 52 in",
     blend: BLEND_80_20,
-    colours: SEVEN,
+    colours: FIVE_VIOLET,
     images: { folded: "/images/products/smt-pl-90.webp" },
     look: "Solid colour with a double white stripe at each end.",
   },
@@ -133,7 +133,7 @@ const INPUT: TowelInput[] = [
     type: "plain",
     size: "27 × 54 in",
     blend: BLEND_80_20,
-    colours: SEVEN,
+    colours: FIVE_VIOLET,
     images: { folded: "/images/products/smt-pl-16001.webp" },
     look: "A larger solid-colour towel with a closely woven surface.",
   },
@@ -155,7 +155,7 @@ const INPUT: TowelInput[] = [
     type: "plain",
     size: "31 × 62 in",
     blend: BLEND_80_20,
-    colours: FIVE,
+    colours: DUAL_TONE,
     images: { folded: "/images/products/smt-pl-190.webp" },
     look: "Two contrasting colours woven together, with a striped border.",
   },
@@ -168,7 +168,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "22 × 44 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-222.webp" },
     look: "Small checks on a white ground with a bold striped border.",
   },
@@ -179,7 +179,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "22 × 44 in",
     blend: BLEND_80_20,
-    colours: ["Black", "Red", "Maroon", "Olive Green", "Navy Blue"],
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-222-black.webp" },
     look: "Small checks with black lines and a striped border.",
   },
@@ -190,7 +190,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "24 × 48 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-888.webp" },
     look: "Large checks in two colours, outlined in black, with a striped border.",
   },
@@ -201,7 +201,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "24 × 48 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-888-white.webp" },
     look: "Large checks in two colours, outlined in white, with a striped border.",
   },
@@ -212,7 +212,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "24 × 48 in",
     blend: BLEND_80_20,
-    colours: ["Red", "Maroon", "Olive Green", "Navy Blue"],
+    colours: FOUR,
     images: { folded: "/images/products/smt-ck-555.webp" },
     look: "Checks woven from four colours, with a matching border.",
   },
@@ -223,7 +223,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "24 × 48 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-10001.webp" },
     look: "Fine checks with a wide striped border.",
   },
@@ -234,7 +234,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "24 × 48 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-10001-d2.webp" },
     look: "Fine checks in a second colour arrangement, with a striped border.",
   },
@@ -245,7 +245,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "27 × 54 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-175.webp" },
     look: "A larger checked towel with a wide woven end border.",
   },
@@ -256,7 +256,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "28 × 56 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FOUR,
     images: { folded: "/images/products/smt-ck-15001.webp" },
     look: "Closely set checks with a striped border on a larger towel.",
   },
@@ -267,7 +267,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "27 × 54 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-120.webp" },
     look: "Even square checks with a neat striped border.",
     popular: true,
@@ -279,7 +279,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "27 × 54 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-150.webp" },
     look: "Bright checks with a striped border and stitched ends.",
     popular: true,
@@ -291,18 +291,18 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "26 × 52 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FOUR,
     images: { folded: "/images/products/smt-ck-12001.webp" },
     look: "Medium checks with a plain band at each end.",
   },
   {
     id: "ck-3060-nis",
-    slug: "3060-nis-checked",
-    name: "3060 NIS Checked Bath Towel",
+    slug: "30x60-nis-checked",
+    name: "30 X 60 NIS Checked Bath Towel",
     type: "checked",
     size: "26 × 52 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE_ROYAL_VIOLET,
     images: { folded: "/images/products/smt-ck-3060nis.webp" },
     look: "A patterned check with woven border bands.",
   },
@@ -313,7 +313,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "31 × 62 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE,
     images: { folded: "/images/products/smt-ck-18001.webp" },
     look: "Our largest checked towel, with a wide striped border.",
   },
@@ -324,7 +324,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "26 × 52 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE_ROYAL_VIOLET,
     images: { folded: "/images/products/smt-ck-3060bk.webp" }, // TODO reshoot on white
     look: "Checks framed by a black border along the sides.",
   },
@@ -335,7 +335,7 @@ const INPUT: TowelInput[] = [
     type: "checked",
     size: "28 × 56 in",
     blend: BLEND_80_20,
-    colours: SIX,
+    colours: FIVE_ROYAL_VIOLET,
     images: { folded: "/images/products/smt-ck-70140bk.webp" }, // TODO reshoot on white
     look: "A wide checked towel with black side borders.",
   },
@@ -587,15 +587,15 @@ function normaliseSearch(value: string): string {
 /**
  * Search for the collection pages: model number, trade name, size or type.
  * Every word of the query must appear; spaces are ignored when matching, so
- * "30x60", "30 X 60" and "3060" all find "30 X 60 White Bath Towel".
- * Colours are left out on purpose until they are confirmed per model.
+ * "30x60", "30 X 60" and "3060" all find "30 X 60 White Bath Towel", and
+ * "maroon checked" finds the checked towels that come in maroon.
  */
 export function matchesTowelSearch(towel: Towel, rawQuery: string): boolean {
   const query = normaliseSearch(rawQuery);
   if (!query) return true;
   const info = typeInfo(towel.type);
   const compact = normaliseSearch(
-    [towel.name, towel.size, towel.slug, towel.id, info.label, info.plural].join(" "),
+    [towel.name, towel.size, towel.slug, towel.id, info.label, info.plural, ...towel.colours].join(" "),
   ).replace(/ /g, "");
   /* Also match sizes typed without the "x": "3060" for "30x60". */
   const haystack = `${compact} ${compact.replace(/(\d)x(\d)/g, "$1$2")}`;

@@ -22,8 +22,9 @@ import { contact, SITE_URL, whatsappHref } from "@/lib/site";
  * A towel's own page, /towels/<slug> — step 2, decided 2026-11-22 and
  * 2026-12-02. Kept lean: photo, name, size, blend, the look sentence,
  * "Add to enquiry", "Ask about this towel on WhatsApp" and "Share this
- * towel". Colours appear only once confirmed, extra photos only once added,
- * related towels only when the type has others. English only for now.
+ * towel", plus the model's colours (confirmed 2026-12-08). Extra photos
+ * appear only once added, related towels only when the type has others.
+ * English only for now.
  */
 export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary }) {
   const p = t.towelPage;
@@ -79,7 +80,7 @@ export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary })
             <p className="m-0 text-[15px] text-muted">{towel.blend}</p>
             <p className="mb-0 mt-5 max-w-[500px] text-lg text-text-soft">{towel.look}</p>
 
-            {towel.coloursConfirmed && towel.colours.length > 0 && (
+            {towel.colours.length > 0 && (
               <div className="mt-5">
                 <p className="m-0 text-sm font-semibold text-ink">{p.colours}</p>
                 <ul className="mb-0 mt-2 flex list-none flex-wrap gap-2 p-0">
