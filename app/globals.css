@@ -1,139 +1,119 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   DESIGN SYSTEM — single source of truth (DESIGN_BRIEF.md §3, Revision 2)
+   DESIGN SYSTEM — docs/redesign/REDESIGN-SPEC.md, "Design tokens"
 
-   Every color, font, type size and spacing value used anywhere in this app is
-   declared here. Components reference these tokens through Tailwind utilities
-   (bg-surface, text-accent, p-3 ...) — never inline hex, never arbitrary px.
-
-   Revision 2 changed the accent from terracotta to indigo and the display face
-   from DM Serif Display to Fraunces. The reasoning is in DESIGN_BRIEF.md §0.3;
-   the short version is that the product photography is entirely warm, so a warm
-   accent dissolves into it, and DM Serif has one optical size so it only looks
-   enlarged at display scale.
-
-   Revision 3 (2026-09-21) replaced indigo with the logo's olive. The brand
-   outranks a colour chosen before the logo existed. Olive still satisfies the
-   Rev 2 argument — it is a cool, earthy green, so it stays legible against
-   rust-and-cream towel photography rather than dissolving into it.
+   The homepage mockup (docs/redesign/mockup/homepage-mockup.dc.html) is the
+   visual reference. Its CSS is ported here as tokens plus a small set of
+   component classes; layout is done with Tailwind utilities in the
+   components. Zari gold (#C9A14A) is decoration only and is never used for
+   text — `gold` (#7A5712) is the text-safe accent.
    ========================================================================== */
 
 @theme {
-  /* --- §3.1 Color -------------------------------------------------------
-     Ground 60% · Structure 30% · Accent 10%.
-
-     Accent budget — the accent is permitted ONLY on: primary buttons, the action
-     band ground (accent-soft), eyebrow labels, link underlines, active nav
-     state, the foil CTA panel, and icon chips. Nothing else.
-
-     No gradients, no shadows, no colors outside this list. Hover states are
-     derived with color-mix() from these tokens so no new value ever enters
-     the palette.                                                          */
-
-  /* Ground */
-  --color-bg: #fbf9f6; /* warm off-white; default page ground   */
-  --color-surface: #f1ebe2; /* soft beige; alternating bands, cards  */
-
-  /* Structure */
-  --color-ink: #1c1a1e; /* near-black; body text, headlines      */
-  --color-ink-deep: #131218; /* footer, hero overlay, foil panels     */
-  --color-muted: #6b615a; /* warm grey; secondary text             */
-  --color-border: #e4dcd0; /* hairlines; the ONLY divider treatment */
-
-  /* Accent */
-  --color-accent: #4a5d34; /* olive, from the logo. 6.88:1 on bg    */
-  --color-accent-soft: #ecefe4; /* pale olive; action band ground only   */
-
-  /* Brand Palette (Sri Maruthi Handloom) */
-  --color-deep-olive: #26351c;
-  --color-brand-olive: #40572d;
-  --color-warm-ivory: #f5f1e8;
-  --color-natural-beige: #e8dfcf;
-  --color-terracotta: #a95738;
-  --color-dark-brown: #29251f;
-
-  /* Status */
-  --color-success: #3e7a4a;
+  /* --- Colour ---------------------------------------------------------- */
+  --color-bg: #ffffff;
+  --color-band: #f8f5ee;
+  --color-ink: #1a1714;
+  --color-text: #2b2b2b;
+  --color-text-soft: #4a443c;
+  --color-muted: #5c554b;
+  --color-gold: #7a5712;
+  --color-zari: #c9a14a;
+  --color-border: #ece5d7;
+  --color-border-strong: #cfc4b2;
+  --color-rule: #d9cfbf;
+  --color-cream: #f8f4ea;
+  --color-cream-muted: #dcd3c3;
+  --color-cream-dim: #cfc6b6;
+  --color-whatsapp: #1d6b45;
+  --color-stone: #8c7b62;
   --color-error: #b3392c;
 
-  /* --- §3.2 Typography --------------------------------------------------
-     Display: Fraunces (variable, opsz axis) · Body/UI: Inter.
-     Both injected as CSS variables by next/font in app/layout.tsx.
+  /* Legacy aliases — the pages not yet redesigned (collection, about,
+     how-to-order) still reference these. Remove with those pages. */
+  --color-ink-deep: #1a1714;
+  --color-surface: #f8f5ee;
 
-     Fraunces' WONK and SOFT axes are deliberately NOT requested from
-     next/font, which pins them at their defaults of 0 — the brief's
-     "WONK: 0, SOFT: 0". The character comes from the optical-size axis
-     alone. This is a mill, not a bakery.                                  */
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* --- Type ------------------------------------------------------------ */
+  --font-serif:
+    var(--font-fraunces), var(--font-noto-tamil), var(--font-noto-malayalam),
+    Georgia, serif;
+  --font-sans:
+    var(--font-noto-sans), var(--font-noto-tamil), var(--font-noto-malayalam),
+    system-ui, sans-serif;
+  /* The language switch renders Tamil and Malayalam labels in the device's
+     own fonts, so those web fonts are only fetched on /ta and /ml. */
+  --font-system: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Legacy alias */
+  --font-display: var(--font-serif);
 
-  /* Fluid scale: every clamp interpolates mobile→desktop across 375→1280px,
-     matching the §3.2 table exactly.                                      */
-
-  /* Hero display — 44 → 96px. One of only two oversized moments (§3.6 #2). */
-  --text-display: clamp(2.75rem, 1.403rem + 5.746vw, 6rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.02em;
-  --text-display--font-weight: 400;
-
-  /* Section head — 30 → 44px */
-  --text-h2: clamp(1.875rem, 1.512rem + 1.547vw, 2.75rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.015em;
-  --text-h2--font-weight: 400;
-
-  /* Sub-head — 22 → 28px */
-  --text-h3: clamp(1.375rem, 1.22rem + 0.663vw, 1.75rem);
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.01em;
-  --text-h3--font-weight: 500;
-
-  /* Ghost numeral — 64 → 140px. The second oversized moment (§4.9). */
-  --text-numeral: clamp(4rem, 2.032rem + 8.398vw, 8.75rem);
-  --text-numeral--line-height: 1;
-  --text-numeral--letter-spacing: -0.03em;
-  --text-numeral--font-weight: 400;
-
-  /* Eyebrow — 12 → 13px. See the .eyebrow utility below. */
-  --text-eyebrow: clamp(0.75rem, 0.724rem + 0.11vw, 0.8125rem);
-  --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.12em;
-  --text-eyebrow--font-weight: 600;
-
-  /* Body — 16 → 18px */
-  --text-body: clamp(1rem, 0.948rem + 0.221vw, 1.125rem);
-  --text-body--line-height: 1.6;
-
-  --text-small: 0.875rem; /* 14px */
+  --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
-  --text-button: 1rem; /* 16px */
-  --text-button--line-height: 1;
-  --text-button--letter-spacing: 0.01em;
-  --text-button--font-weight: 600;
+  /* --- Shape ----------------------------------------------------------- */
+  --radius-card: 20px;
+  --radius-card-sm: 18px;
+  --radius-panel: 24px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
 
-  /* --- §3.3 Spacing -----------------------------------------------------
-     8px base. Tailwind's numeric scale IS the brief's scale:
-       p-1=8  p-2=16  p-3=24  p-4=32  p-6=48  p-8=64  p-12=96  p-16=128
-     Do not use other steps (p-5, p-7, p-9 ...) or arbitrary values.       */
-  --spacing: 8px;
+  /* --- Layout ---------------------------------------------------------- */
+  --container-page: 1240px;
 
-  /* --- §3.4 Layout ------------------------------------------------------ */
-  --container-content: 1200px;
+  /* --- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-weave: cubic-bezier(0.6, 0, 0.2, 1);
+
+  --shadow-card: 0 22px 40px -22px rgba(26, 23, 20, 0.4);
+  --shadow-towel:
+    0 24px 50px -20px rgba(26, 23, 20, 0.35), 0 2px 6px rgba(26, 23, 20, 0.08);
+  --shadow-towel-hover: 0 34px 60px -18px rgba(26, 23, 20, 0.45);
+  --shadow-float: 0 20px 40px -20px rgba(26, 23, 20, 0.35);
+  --shadow-bar: 0 24px 50px -16px rgba(26, 23, 20, 0.55);
 }
 
-/* --- Base -------------------------------------------------------------- */
+/* --- Base ---------------------------------------------------------------- */
 @layer base {
   html {
     scroll-behavior: smooth;
-
-    /* Fraunces carries an optical-size axis, so the browser scales opsz from
-       the computed font-size automatically: sharp and high-contrast at 96px,
-       sturdy and open at 22px, with no per-element wiring. Inter has no opsz
-       axis, so this is a no-op there. This is what §3.2's "opsz max" asks
-       for — do not hand-set font-variation-settings anywhere. */
     font-optical-sizing: auto;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  blockquote {
+    font-family: var(--font-serif);
+    color: var(--color-ink);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: var(--color-cream);
+  }
+
+  section[id],
+  [id="top"] {
+    scroll-margin-top: 96px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -141,641 +121,381 @@
       scroll-behavior: auto;
     }
   }
-
-  body {
-    background-color: var(--color-bg);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: var(--text-body--line-height);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
-  }
-
-  /* §7 — never strip focus without replacing it. */
-  :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-
-  /* Focus over photography (hero, foil panel) needs a light ring instead. */
-  .on-dark :focus-visible {
-    outline-color: var(--color-bg);
-  }
 }
 
-/* --- Layout utilities (§3.4) ------------------------------------------- */
+/* --- Layout -------------------------------------------------------------- */
 
-/* 1200px max width, centered; 24px side padding mobile / 64px desktop.
-   Full-bleed sections (hero, action band, foil panel, footer) stay
-   full-width themselves and wrap their contents in this instead. */
-@utility container-page {
+/* 1240px container, 32px side padding, 20px under 560px. */
+@utility wrap {
   width: 100%;
-  max-width: var(--container-content);
+  max-width: var(--container-page);
   margin-inline: auto;
-  padding-inline: --spacing(3);
+  padding-inline: 32px;
 
-  @media (width >= 64rem) {
-    padding-inline: --spacing(8);
+  @media (width < 560px) {
+    padding-inline: 20px;
   }
 }
 
-/* Major section rhythm: 48px mobile / 96px desktop. */
-@utility section-y {
-  padding-block: --spacing(6);
+/* The signature zari stripe: ink hairline, gold band, ink hairline. */
+@utility stripe {
+  height: 12px;
+  background: linear-gradient(
+    to bottom,
+    #1a1714 0 1.5px,
+    transparent 1.5px 3px,
+    #c9a14a 3px 9px,
+    transparent 9px 10.5px,
+    #1a1714 10.5px 12px
+  );
+}
 
-  @media (width >= 64rem) {
-    padding-block: --spacing(12);
+/* Stripe that draws itself left to right on page load (header only). */
+@utility stripe-draw {
+  transform-origin: left;
+  animation: weave 1.4s var(--ease-weave) 0.2s both;
+}
+
+/* Placeholder block for photos not yet supplied: a faint woven grid. */
+@utility ph {
+  background-color: #e9dfcf;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26, 23, 20, 0.08) 0 2px, transparent 2px 22px),
+    repeating-linear-gradient(90deg, rgba(201, 161, 74, 0.08) 0 2px, transparent 2px 22px);
+}
+
+/* Late italic — the marquee and the founder quote.
+   Fraunces italic is an extra 80 KB face. If italic text is laid out during
+   the first paint, the browser downloads it on the critical path and
+   Lighthouse counts it against LCP. So these elements start upright in the
+   regular Fraunces face (already loaded) and switch to the true italic once
+   the page has finished loading: components/LateFonts.tsx sets
+   data-late-fonts on <html> on the window load event. Without JavaScript
+   they stay upright. */
+@layer components {
+  .serif-italic {
+    font-family: var(--font-serif);
+    font-style: normal;
+  }
+  html[data-late-fonts] .serif-italic {
+    font-style: italic;
   }
 }
 
-/* Anchor targets must clear the sticky navbar (64px) plus breathing room. */
-@layer base {
-  section[id],
-  [id="top"] {
-    scroll-margin-top: --spacing(10);
-  }
-}
-
-/* --- Type utilities ----------------------------------------------------- */
-
-/* §3.2 — the eyebrow is a system component, not decoration. Every major
-   section opens with one. Tracked-out uppercase Inter in the accent; this is
-   what keeps an editorial page scanning like a business page. */
-@utility eyebrow {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: var(--text-eyebrow);
-  font-weight: var(--text-eyebrow--font-weight);
-  line-height: var(--text-eyebrow--line-height);
-  letter-spacing: var(--text-eyebrow--letter-spacing);
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-/* Over photography or the foil panel the eyebrow can't be indigo. */
-@utility eyebrow-light {
-  color: color-mix(in oklab, var(--color-bg) 88%, transparent);
-}
-
-/* §4.9 — ghosted numerals. Scale does the work, not contrast, so the color is
-   a computed tint of ink rather than a token of its own.
-
-   Deliberately sets no font-size: pair it with a text-* step. The §4.9 band
-   uses `numeral-ghost text-numeral` (140px); the §4.6 process steps reuse it
-   at `text-h2`. One treatment, two scales.                                 */
-@utility numeral-ghost {
-  font-family: var(--font-display);
-  font-weight: var(--text-numeral--font-weight);
-  line-height: var(--text-numeral--line-height);
-  letter-spacing: var(--text-numeral--letter-spacing);
-  color: color-mix(in oklab, var(--color-ink) 14%, var(--color-bg));
-}
-
-/* The same numeral one notch darker, for use at smaller sizes where the 14%
-   ghost would fall below legibility. */
-@utility numeral-step {
-  font-family: var(--font-display);
-  font-weight: var(--text-numeral--font-weight);
-  line-height: var(--text-numeral--line-height);
-  letter-spacing: var(--text-numeral--letter-spacing);
-  color: color-mix(in oklab, var(--color-ink) 32%, var(--color-bg));
-}
-
-/* --- Icon chip (§4.4) ---------------------------------------------------
-   The 48px circle behind a differentiator card's lucide icon.
-
-   §3.1 reserves --color-accent-soft for the action band ground, so the tint
-   here is computed from --color-accent instead of reusing that token. Same
-   family, different job, and no new value enters the palette.             */
-@utility icon-chip {
+/* --- Buttons ------------------------------------------------------------- */
+@utility btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: none;
-  inline-size: --spacing(6);
-  block-size: --spacing(6);
-  border-radius: 9999px;
-  background-color: color-mix(in oklab, var(--color-accent) 10%, var(--color-bg));
-  color: var(--color-accent);
-}
-
-/* --- Section reveal (§3.7) ----------------------------------------------
-   16px slide-up plus fade on section entry, once. The hero is excluded by
-   `:not(:first-of-type)` — §3.7 forbids motion on the hero photograph.
-
-   Built in CSS rather than Framer Motion, deliberately. Two reasons:
-
-   1. SAFETY. A motion component server-renders its `initial` state as an
-      inline style, so with JavaScript unavailable the content stays at
-      opacity 0 forever — the page would be blank for anyone whose JS fails.
-      Here the hidden state is armed by a script in <body>; if that script
-      never runs, nothing is ever hidden and the page renders in full.
-   2. WEIGHT. The audience is on mid-range Android phones (§2). Shipping a
-      ~50KB animation runtime for a 16px fade is the wrong trade, and §7 asks
-      for performance.
-
-   The reduced-motion guard lives here rather than in JS so it holds even if
-   the observer never runs.                                                 */
-@layer base {
-  /* Shared easing. A strong ease-out: most of the distance is covered early,
-     so movement reads as settling into place rather than drifting. */
-  :root {
-    --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  [data-reveal-armed] main > section:not(:first-of-type) {
-    opacity: 0;
-    transform: translateY(--spacing(3));
-    transition:
-      opacity 600ms var(--ease-out-soft),
-      transform 600ms var(--ease-out-soft);
-  }
-
-  [data-reveal-armed] main > section[data-revealed] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* Staggered children. The section fades in as one block; the cards inside it
-     then arrive in sequence. This is what makes a grid feel composed rather
-     than switched on \2014 the section reveal alone is barely perceptible.
-
-     Scoped under [data-reveal-armed] like everything else, so the no-JS
-     guarantee still holds: if the arming script never runs, nothing hides. */
-  /* Longhands, not the `transition` shorthand. The shorthand resets
-     transition-delay to 0, which silently flattened the stagger below — every
-     card arrived at once and the delays computed to 0s. */
-  [data-reveal-armed] main > section:not(:first-of-type) [data-stagger] > * {
-    opacity: 0;
-    transform: translateY(--spacing(3));
-    transition-property: opacity, transform;
-    transition-duration: 600ms;
-    transition-timing-function: var(--ease-out-soft);
-  }
-
-  [data-reveal-armed] main > section[data-revealed] [data-stagger] > * {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  /* Carry the full prefix so these out-specify the rule above rather than
-     relying on source order. */
-  [data-reveal-armed] main > section [data-stagger] > *:nth-child(1) { transition-delay: 60ms; }
-  [data-reveal-armed] main > section [data-stagger] > *:nth-child(2) { transition-delay: 140ms; }
-  [data-reveal-armed] main > section [data-stagger] > *:nth-child(3) { transition-delay: 220ms; }
-  [data-reveal-armed] main > section [data-stagger] > *:nth-child(4) { transition-delay: 300ms; }
-  [data-reveal-armed] main > section [data-stagger] > *:nth-child(5) { transition-delay: 380ms; }
-  [data-reveal-armed] main > section [data-stagger] > *:nth-child(6) { transition-delay: 460ms; }
-
-  /* Hero entrance animations. Runs on load, cinematic and subtle. */
-  @keyframes hero-ken-burns {
-    0% {
-      transform: scale(1.08);
-    }
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  @keyframes hero-fade-slide-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-heading-line {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes hero-fade-in-slow {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes scroll-arrow-float {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(5px);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .animate-hero-image {
-      animation: hero-ken-burns 9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform;
-    }
-
-    .hero-anim-eyebrow {
-      animation: hero-fade-slide-up 650ms cubic-bezier(0.16, 1, 0.3, 1) 100ms backwards;
-    }
-
-    .hero-anim-line-1 {
-      animation: hero-heading-line 750ms cubic-bezier(0.16, 1, 0.3, 1) 200ms backwards;
-    }
-
-    .hero-anim-line-2 {
-      animation: hero-heading-line 750ms cubic-bezier(0.16, 1, 0.3, 1) 350ms backwards;
-    }
-
-    .hero-anim-line-3 {
-      animation: hero-heading-line 750ms cubic-bezier(0.16, 1, 0.3, 1) 500ms backwards;
-    }
-
-    .hero-anim-desc {
-      animation: hero-fade-slide-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 600ms backwards;
-    }
-
-    .hero-anim-buttons {
-      animation: hero-fade-slide-up 700ms cubic-bezier(0.16, 1, 0.3, 1) 700ms backwards;
-    }
-
-    .hero-anim-bottom-label {
-      animation: hero-fade-in-slow 800ms cubic-bezier(0.16, 1, 0.3, 1) 900ms backwards;
-    }
-
-    .hero-anim-scroll-indicator {
-      animation: hero-fade-in-slow 800ms cubic-bezier(0.16, 1, 0.3, 1) 1000ms backwards;
-    }
-
-    .hero-scroll-arrow {
-      animation: scroll-arrow-float 3s ease-in-out infinite;
-    }
-
-    [data-hero-enter] > * {
-      animation: hero-rise 800ms var(--ease-out-soft) backwards;
-    }
-    [data-hero-enter] > *:nth-child(1) { animation-delay: 120ms; }
-    [data-hero-enter] > *:nth-child(2) { animation-delay: 220ms; }
-    [data-hero-enter] > *:nth-child(3) { animation-delay: 320ms; }
-    [data-hero-enter] > *:nth-child(4) { animation-delay: 420ms; }
-  }
-
-  @keyframes hero-rise {
-    from {
-      opacity: 0;
-      transform: translateY(--spacing(3));
-    }
-  }
-
-  /* One guard covers the lot. Kept in CSS rather than JS so it holds even if
-     the observer never runs. */
-  @media (prefers-reduced-motion: reduce) {
-    .animate-hero-image,
-    .hero-anim-eyebrow,
-    .hero-anim-line-1,
-    .hero-anim-line-2,
-    .hero-anim-line-3,
-    .hero-anim-desc,
-    .hero-anim-buttons,
-    .hero-anim-bottom-label,
-    .hero-anim-scroll-indicator,
-    .hero-scroll-arrow {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-    }
-
-    [data-reveal-armed] main > section:not(:first-of-type),
-    [data-reveal-armed] main > section:not(:first-of-type) [data-stagger] > * {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-    [data-reveal-armed] main > section [data-stagger] > * {
-      transition-delay: 0ms;
-    }
-  }
-}
-
-/* --- Interaction motion ---------------------------------------------------
-   Small, cheap, and tied to something the visitor did. */
-
-/* Product photographs ease in on hover. The card itself does not lift —
-   §3.6 rule 4 still stands, and a moving card under the cursor is noise.
-   Only the image inside the fixed frame moves. */
-@utility media-zoom {
-  overflow: hidden;
-
-  & img {
-    transition: transform 700ms var(--ease-out-soft);
-  }
-
-  &:hover img {
-    transform: scale(1.05);
-  }
-}
-
-/* Underlines grow from the left instead of blinking on. */
-@utility link-underline {
-  position: relative;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
   text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.2s,
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    bottom: 2px;
-    block-size: 1px;
-    background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 320ms var(--ease-out-soft);
-  }
-
-  &:hover::after,
-  &:focus-visible::after {
-    transform: scaleX(1);
+  &:hover {
+    transform: translateY(-2px);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .media-zoom img,
-  .media-zoom:hover img,
-  .link-underline::after {
-    transition: none;
-  }
-  .link-underline::after {
-    transform: scaleX(1);
-  }
+@utility btn-ink {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border-color: var(--color-ink);
 }
 
-/* --- Form fields (§4.12) ------------------------------------------------
-   The border is --color-muted (5.74:1), NOT --color-border (1.29:1). A form
-   input is a UI component, so its boundary must clear the WCAG 3:1 non-text
-   minimum; the hairline token is for decorative dividers only. See §7.      */
-@utility field {
-  display: block;
-  inline-size: 100%;
-  min-block-size: --spacing(6);
-  padding-inline: --spacing(2);
-  padding-block: --spacing(1);
-  border: 1px solid var(--color-muted);
-  border-radius: 4px;
-  background-color: var(--color-bg);
+@utility btn-outline {
+  background: transparent;
   color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
+  border-color: var(--color-ink);
+}
+
+@utility btn-cream {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  border-color: var(--color-cream);
+}
+
+@utility btn-outline-cream {
+  background: transparent;
+  color: var(--color-cream);
+  border-color: var(--color-cream);
+}
+
+@utility btn-whatsapp {
+  background: var(--color-whatsapp);
+  color: #ffffff;
+  border-color: var(--color-whatsapp);
+}
+
+@utility btn-gold {
+  background: var(--color-gold);
+  color: #ffffff;
+  border-color: var(--color-gold);
+}
+
+/* Filter chip and language toggle. aria-pressed drives the active state. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+
+  &[aria-pressed="true"],
+  &[aria-current="page"] {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    border-color: var(--color-ink);
+  }
+}
+
+/* --- Cards --------------------------------------------------------------- */
+@utility card {
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+/* Product photo zooms 6% on hover. */
+@utility zoom {
+  & img {
+    transition: transform 0.9s var(--ease-out);
+  }
+  &:hover img {
+    transform: scale(1.06);
+  }
+}
+
+/* "Look closely" crops: already zoomed, zoom further on hover. */
+@utility crop {
+  & img {
+    transform: scale(3);
+    transition: transform 1.2s var(--ease-out);
+  }
+  &:hover img {
+    transform: scale(3.4);
+  }
+}
+
+/* A How to Order term opened by its own link (/how-to-order#samples). */
+.term:target {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-zari) 35%, transparent);
+}
+
+/* --- Forms --------------------------------------------------------------- */
+@utility field {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-input);
+  background: #ffffff;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 16px;
 
   &::placeholder {
-    color: color-mix(in oklab, var(--color-muted) 70%, var(--color-bg));
+    color: color-mix(in oklab, var(--color-muted) 70%, white);
   }
-
   &[aria-invalid="true"] {
     border-color: var(--color-error);
   }
 }
 
-/* --- FAQ disclosure (§4.11) ---------------------------------------------
-   Native <details>/<summary>, so keyboard behaviour is the browser's and
-   cannot be got wrong. The marker is a typographic +/− rather than an icon:
-   §3.5 lists where icons may appear and the FAQ is not one of those places. */
-@utility faq-summary {
+/* --- Hero ---------------------------------------------------------------- */
+
+/* Hero lines rise in one after another, 150ms apart.
+   Movement only, no fade: the hero heading is the page's largest text, and
+   text that starts at opacity 0 is not counted until it fades in, which made
+   Lighthouse record LCP late and on whichever line appeared first. Keeping
+   the lines visible from first paint fixes LCP on the heading itself. The
+   scroll reveals further down (.reveal) still fade. */
+@utility rise {
+  animation: rise-in 0.9s var(--ease-out) both;
+}
+@utility d1 { animation-delay: 0.15s; }
+@utility d2 { animation-delay: 0.3s; }
+@utility d3 { animation-delay: 0.45s; }
+@utility d4 { animation-delay: 0.6s; }
+@utility d5 { animation-delay: 0.75s; }
+
+/* Fanned towel card: deals in, then drifts. `--r` is its resting rotation. */
+@utility towel {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow-towel);
+  animation:
+    dealin 1.1s var(--ease-out) both,
+    drift 7s ease-in-out infinite;
+  transition: box-shadow 0.4s;
+
+  &:hover {
+    box-shadow: var(--shadow-towel-hover);
+  }
+}
+
+@utility stamp {
+  animation: spin 26s linear infinite;
+}
+
+/* --- Marquee ------------------------------------------------------------- */
+@utility marquee {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: --spacing(2);
-  cursor: pointer;
-  padding-block: --spacing(2);
-  list-style: none;
+  width: max-content;
+  animation: marquee 38s linear infinite;
 
-  &::-webkit-details-marker {
-    display: none;
-  }
-
-  &::after {
-    content: "+";
-    font-family: var(--font-display);
-    font-size: var(--text-h3);
-    line-height: 1;
-    color: var(--color-accent);
-    flex: none;
-  }
-
-  [open] > &::after {
-    content: "\2212"; /* minus */
+  &:hover {
+    animation-play-state: paused;
   }
 }
 
-/* --- Hero scrim (§4.2) --------------------------------------------------
-   Three stacked gradients, all struck from --color-ink-deep, producing an
-   overlay weighted to the bottom-left where the headline sits.
-
-   Sized so the type clears AA against ANY photograph, including a blown-out
-   white one — but no heavier than that. The first version used 0.78/0.38,
-   giving 12.4:1 where AA needs 4.5:1, and it flattened the photograph into
-   grey: three different hero images in a row rendered as a plain gradient.
-
-   Now 0.62/0.28, combined 1-(1-0.62)(1-0.28) = 0.73 in the headline corner.
-   Pure white composites to about rgb(84,83,86) — still 6.9:1 against
-   --color-bg text, comfortably AA with room to spare, while leaving the
-   image visible. Re-measure against the real photograph (§7).
-
-   The third gradient is a light top scrim: the navbar is transparent over
-   this section and needs its own separate guarantee.                      */
-@utility hero-scrim {
-  background-image:
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-ink-deep) 38%, transparent) 0%,
-      color-mix(in srgb, var(--color-ink-deep) 0%, transparent) 20%
-    ),
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--color-ink-deep) 28%, transparent) 0%,
-      color-mix(in srgb, var(--color-ink-deep) 10%, transparent) 45%,
-      color-mix(in srgb, var(--color-ink-deep) 0%, transparent) 70%
-    ),
-    linear-gradient(
-      to top,
-      color-mix(in srgb, var(--color-ink-deep) 62%, transparent) 0%,
-      color-mix(in srgb, var(--color-ink-deep) 42%, transparent) 32%,
-      color-mix(in srgb, var(--color-ink-deep) 0%, transparent) 72%
-    );
+/* Dashed gold thread joining the ordering steps. */
+@utility thread {
+  animation: dash 4s linear infinite;
 }
 
-/* Editorial left-to-right gradient overlay: deep warm olive/brown on the left
-   for typography, gently feathering out to the right so the handloom towels,
-   loom context, and natural daylight stay luminous and visible. */
-@utility hero-editorial-scrim {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(24, 28, 20, 0.45) 0%,
-      rgba(24, 28, 20, 0.1) 18%,
-      transparent 35%
-    ),
-    linear-gradient(
-      to top,
-      rgba(28, 26, 22, 0.6) 0%,
-      rgba(38, 53, 28, 0.25) 15%,
-      transparent 30%
-    ),
-    linear-gradient(
-      to right,
-      rgba(28, 26, 22, 0.92) 0%,
-      rgba(38, 53, 28, 0.82) 26%,
-      rgba(41, 37, 31, 0.58) 46%,
-      rgba(41, 37, 31, 0.22) 70%,
-      rgba(38, 53, 28, 0.08) 100%
-    );
+/* Enquiry bar slides up from the bottom edge. */
+@utility bar-up {
+  animation: up 0.5s var(--ease-out) both;
 }
 
-/* --- Buttons (§4 CTAs) --------------------------------------------------
-   48px min height = comfortably tappable for the 30–50 B2B audience on
-   phones (§7). Height comes from min-height alone so the 1px border cannot
-   push the control off the 8px scale. Hover states are color-mix derived,
-   so no new color enters the palette.                                     */
-@utility btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: --spacing(1);
-  min-height: --spacing(6);
-  padding-inline: --spacing(3);
-  padding-block: 0;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-size: var(--text-button);
-  font-weight: var(--text-button--font-weight);
-  line-height: var(--text-button--line-height);
-  letter-spacing: var(--text-button--letter-spacing);
-  text-align: center;
-  transition:
-    background-color 0.18s ease,
-    border-color 0.18s ease,
-    color 0.18s ease;
+/* Check icon pops when a towel is added. */
+@utility pop {
+  animation: pop 0.4s ease;
+}
+
+/* --- Scroll reveal --------------------------------------------------------
+   Sections fade up as they enter. Where the browser supports scroll-driven
+   animations this is pure CSS. Elsewhere, components/Reveal.tsx adds
+   `js-reveal` to <html> and toggles `.is-visible` with an
+   IntersectionObserver. If neither runs, nothing is ever hidden.          */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  html.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out);
+  }
+  html.js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Keyframes ----------------------------------------------------------- */
+@keyframes weave {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes rise-in {
+  from { transform: translateY(28px); }
+  to { transform: none; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  0%, 100% { transform: rotate(var(--r)) translateY(0); }
+  50% { transform: rotate(var(--r)) translateY(-12px); }
+}
+@keyframes dealin {
+  from { opacity: 0; transform: rotate(0deg) translateY(60px) scale(0.92); }
+  to { opacity: 1; transform: rotate(var(--r)) translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: -140; }
+}
+@keyframes up {
+  from { transform: translateY(140%); }
+  to { transform: translateY(0); }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* --- Reduced motion -------------------------------------------------------
+   Everything off. Elements animated "both" would otherwise sit at their
+   from-state, so the reveal and hero classes are forced visible as well. */
+/* Tamil and Malayalam words are long and their letters wide: at the 36px phone
+   size one word ("வாடிக்கையாளர்கள்") is wider than a 375px screen and the page
+   scrolls sideways. Below 560px their section headings step down to 30px, and
+   a word that still cannot fit may break rather than push the page wider. Left
+   outside @layer so it wins over the text-[36px] utility. (The hero h1 sizes
+   itself from its text length, so it is not included.) */
+@media (width < 560px) {
+  :is(:lang(ta), :lang(ml)) h2 {
+    font-size: 30px;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn {
-    transition: none;
-  }
-}
-
-/* The 10% accent. 6.88:1 against --color-bg — AAA for body text. */
-@utility btn-primary {
-  background-color: var(--color-accent);
-  color: var(--color-bg);
-
-  &:hover {
-    background-color: color-mix(in oklab, var(--color-accent) 88%, var(--color-ink));
-  }
-}
-
-/* Border uses --color-muted (5.74:1 on bg) so the control boundary clears
-   the WCAG 3:1 non-text minimum. --color-border would NOT (1.29:1) — it is
-   for decorative hairlines only, never for control or input boundaries. */
-@utility btn-secondary {
-  background-color: transparent;
-  border-color: var(--color-muted);
-  color: var(--color-ink);
-
-  &:hover {
-    background-color: var(--color-surface);
-  }
-}
-
-/* §4.2 — the PRIMARY CTA over the hero photograph. The accent on a dark
-   ground is only 2.58:1 (it was 1.68:1 as indigo — the problem survives the
-   colour change), so the brand button inverts over imagery: light fill, olive
-   label (6.88:1). Still unmistakably the accent, just carried by the text. */
-@utility btn-on-dark {
-  background-color: var(--color-bg);
-  color: var(--color-accent);
-
-  &:hover {
-    background-color: color-mix(in oklab, var(--color-bg) 88%, var(--color-accent));
-  }
-}
-
-/* §4.2 / §4.10 — the secondary CTA over the hero photograph and inside the
-   indigo foil panel. Fills on hover so it stays legible whatever photo sits
-   behind it. */
-@utility btn-outline-light {
-  background-color: transparent;
-  border-color: color-mix(in oklab, var(--color-bg) 70%, transparent);
-  color: var(--color-bg);
-
-  &:hover {
-    background-color: var(--color-bg);
-    border-color: var(--color-bg);
-    color: var(--color-ink);
-  }
-}
-
-/* ==========================================================================
-   PRODUCT CATALOGUE & DYNAMIC HEADER UTILITIES
-   ========================================================================== */
-
-/* Compact secondary filter bar: smooth sync with main navbar hide/show */
-.sticky-catalogue-filter {
-  top: 4rem; /* 64px on mobile (Navbar height) */
-  transition: top 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (min-width: 640px) {
-  .sticky-catalogue-filter {
-    top: 5rem; /* 80px on desktop (Navbar height) */
-  }
-}
-
-html[data-nav-hidden="true"] .sticky-catalogue-filter {
-  top: 0px !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sticky-catalogue-filter {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
-}
-
-/* Subtle card entry animation */
-@keyframes catalogueCardFade {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-card-fade {
-  animation: catalogueCardFade 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-card-fade {
-    animation: none !important;
+  .reveal,
+  .rise,
+  .towel,
+  .stripe-draw {
     opacity: 1 !important;
+    transform: rotate(var(--r, 0deg)) !important;
+  }
+  .stripe-draw {
     transform: none !important;
   }
 }

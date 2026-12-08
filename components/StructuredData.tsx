@@ -1,15 +1,10 @@
 import { contact, site, SITE_URL } from "@/lib/site";
 
 /**
- * Organization and LocalBusiness JSON-LD — DESIGN_BRIEF.md §6.
- *
- * Verified facts:
- *   - `name`, `url`, `description`, `telephone`, `email`
- *   - `address`: 1/37, Gandhi Nagar, Pallagoundenpalayam, Tamil Nadu 638056
- *   - `taxID`: GSTIN 33BNZPM4235L2ZC
- *   - `areaServed`: Kerala and Tamil Nadu
+ * LocalBusiness JSON-LD — spec "SEO / Structured data".
+ * Name, full address, phone, email and GSTIN. No claims beyond those.
  */
-export default function StructuredData() {
+export default function StructuredData({ description }: { description: string }) {
   const data = {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
@@ -17,22 +12,22 @@ export default function StructuredData() {
     name: site.name,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo-full.png`,
-    image: `${SITE_URL}/images/hero.jpg`,
-    description: site.seo.description,
+    image: `${SITE_URL}/images/products/smt-ck-888-white.webp`,
+    description,
     telephone: contact.phone.e164,
     email: contact.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.area,
+      streetAddress: `${site.address.street}, ${site.address.area}, ${site.address.taluk}`,
+      addressLocality: "Tiruppur",
       addressRegion: site.address.state,
       postalCode: site.address.pincode,
       addressCountry: "IN",
     },
-    taxID: site.gstin,
+    taxID: contact.gstin,
     areaServed: [
-      { "@type": "State", name: "Kerala" },
       { "@type": "State", name: "Tamil Nadu" },
+      { "@type": "State", name: "Kerala" },
     ],
     knowsLanguage: ["en", "ta", "ml"],
   };
@@ -40,9 +35,8 @@ export default function StructuredData() {
   return (
     <script
       type="application/ld+json"
-      /* Serialised with JSON.stringify, so nothing here can break out of the
-         script tag; the `<` escape guards against a stray `</script>` if any
-         of these fields ever comes from user-editable content. */
+      /* JSON.stringify output cannot break out of the tag; the `<` escape
+         guards against a literal "</script>" ever appearing in a field. */
       dangerouslySetInnerHTML={{
         __html: JSON.stringify(data).replace(/</g, "\\u003c"),
       }}
