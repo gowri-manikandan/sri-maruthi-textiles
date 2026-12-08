@@ -55,8 +55,6 @@ export default function HowToOrderPage({ lang, t }: { lang: Locale; t: Dictionar
         </div>
         <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 min-[560px]:grid-cols-2 min-[960px]:grid-cols-3">
           {p.terms.map((term) => (
-            /* "larger-orders": TODO(confirm, Sridevi) the old site's 1,000-piece
-               custom-order figure; until confirmed the card only says "ask us". */
             <li
               key={term.id}
               id={term.id}

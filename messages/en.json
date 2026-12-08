@@ -5,11 +5,11 @@
     "description": "Family-run cotton towel mill in Tiruppur since 2005. Plain, checked, white and kora towels for wholesale buyers in Tamil Nadu and Kerala."
   },
   "terms": {
-    "minimum": "100 pieces",
+    "minimum": "100 pieces per model",
     "minimumShort": "100 pcs",
     "dispatch": "3 to 4 days",
     "dispatchShort": "3–4 days",
-    "hours": "9:30 am to 5:30 pm, five days a week"
+    "hours": "9:30 am to 5:30 pm, Monday to Saturday"
   },
   "towelTypes": {
     "plain": {
@@ -57,7 +57,7 @@
     "facts": {
       "designs": "towel designs",
       "minimum": "{minimumShort}",
-      "minimumLabel": "minimum order",
+      "minimumLabel": "minimum per model",
       "dispatch": "{dispatchShort}",
       "dispatchLabel": "to dispatch"
     },
@@ -302,9 +302,9 @@
         "body": "{hours}."
       },
       {
-        "id": "larger-orders",
-        "title": "Different sizes or colours",
-        "body": "Need a different size or colour? For larger orders, ask us."
+        "id": "new-designs",
+        "title": "New designs",
+        "body": "Need a size, colour or design we don't make yet? We can make it for an order of 1,000 pieces or more. Ask us."
       }
     ],
     "buildHeading": "Building an order?",

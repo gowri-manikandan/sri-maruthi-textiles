@@ -14,9 +14,12 @@
  * - `active` lets a towel be hidden if the legal reservation check requires
  *   it, without deleting its record.
  *
- * TODO (Sridevi to confirm): which models are `popular`, the colour list per
- * model, and the two black-check photos (3060 and 70 X 140) that were shot on
- * a grey background and need reshooting on white.
+ * Popular (shown on the homepage), confirmed 2026-12-08: 73 X 146 plain,
+ * 120 checked, 150 checked and 30 X 60 white.
+ *
+ * TODO (Sridevi to confirm): the colour list per model, and the two
+ * black-check photos (3060 and 70 X 140) that were shot on a grey background
+ * and need reshooting on white.
  */
 
 import en from "../messages/en.json";
@@ -88,7 +91,7 @@ const INPUT: TowelInput[] = [
     colours: SIX,
     images: { folded: "/images/products/smt-pl-73146.webp" },
     look: "Solid colour with a narrow white stripe border at each end.",
-    popular: true, // TODO confirm
+    popular: true,
   },
   {
     id: "pl-4590",
@@ -122,7 +125,6 @@ const INPUT: TowelInput[] = [
     colours: SEVEN,
     images: { folded: "/images/products/smt-pl-90.webp" },
     look: "Solid colour with a double white stripe at each end.",
-    popular: true, // TODO confirm
   },
   {
     id: "pl-16001",
@@ -191,7 +193,6 @@ const INPUT: TowelInput[] = [
     colours: SIX,
     images: { folded: "/images/products/smt-ck-888.webp" },
     look: "Large checks in two colours, outlined in black, with a striped border.",
-    popular: true, // TODO confirm
   },
   {
     id: "ck-888-white",
@@ -203,7 +204,6 @@ const INPUT: TowelInput[] = [
     colours: SIX,
     images: { folded: "/images/products/smt-ck-888-white.webp" },
     look: "Large checks in two colours, outlined in white, with a striped border.",
-    popular: true, // TODO confirm
   },
   {
     id: "ck-555",
@@ -270,6 +270,7 @@ const INPUT: TowelInput[] = [
     colours: SIX,
     images: { folded: "/images/products/smt-ck-120.webp" },
     look: "Even square checks with a neat striped border.",
+    popular: true,
   },
   {
     id: "ck-150",
@@ -281,6 +282,7 @@ const INPUT: TowelInput[] = [
     colours: SIX,
     images: { folded: "/images/products/smt-ck-150.webp" },
     look: "Bright checks with a striped border and stitched ends.",
+    popular: true,
   },
   {
     id: "ck-12001",
@@ -360,7 +362,6 @@ const INPUT: TowelInput[] = [
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-2346.webp" },
     look: "Plain white with a single red stripe near each end.",
-    popular: true, // TODO confirm
   },
   {
     id: "wh-2550",
@@ -416,6 +417,7 @@ const INPUT: TowelInput[] = [
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-3060.webp" },
     look: "A larger white towel with a single coloured stripe.",
+    popular: true,
   },
   {
     id: "wh-3468",
@@ -440,7 +442,6 @@ const INPUT: TowelInput[] = [
     colours: ["Natural Kora"],
     images: { folded: "/images/products/smt-kr-18001p.webp" },
     look: "Natural unbleached cotton with a small printed motif in one corner.",
-    popular: true, // TODO confirm
   },
   {
     id: "kr-18001",
