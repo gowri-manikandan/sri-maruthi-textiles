@@ -34,8 +34,8 @@ export function htmlLang(locale: Locale): string {
  * English page (307, temporary), the language switch is hidden on that page,
  * and the sitemap and hreflang tags leave that language out.
  *
- * The homepage hero is translated but the rest of the homepage is not, so
- * nothing is listed yet. Next translation job: the whole homepage.
+ * Nothing is listed yet: the homepage is drafted (DRAFT_PATHS below) and
+ * waiting for review.
  */
 const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
   en: "all",
@@ -43,21 +43,44 @@ const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
   ml: [],
 };
 
+/**
+ * Drafted translations waiting for a native speaker's review (drafted
+ * 2026-12-04). They stay hidden, exactly like untranslated pages, unless
+ * NEXT_PUBLIC_TRANSLATION_PREVIEW=1 is set: set it on your own machine, or
+ * for Vercel's *Preview* environment only, so a reviewer can read the drafts
+ * on the real page. Never set it for Production. Draft pages are noindex
+ * even then. Once a draft is approved, move its path to TRANSLATED_PATHS.
+ */
+const DRAFT_PATHS: Record<Locale, readonly string[]> = {
+  en: [],
+  ta: ["/"],
+  ml: ["/"],
+};
+const PREVIEW_DRAFTS = process.env.NEXT_PUBLIC_TRANSLATION_PREVIEW === "1";
+
 function normalisePath(path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
   return clean.length > 1 ? clean.replace(/\/+$/, "") : clean;
 }
 
-/** Is `path` published in `locale`? */
+/** Is `path` a draft translation in `locale` (not yet reviewed)? */
+export function isDraft(locale: Locale, path: string): boolean {
+  const list = TRANSLATED_PATHS[locale];
+  const clean = normalisePath(path);
+  return list !== "all" && !list.includes(clean) && DRAFT_PATHS[locale].includes(clean);
+}
+
+/** Is `path` published in `locale`? Drafts count only in preview. */
 export function isPublished(locale: Locale, path: string): boolean {
   const list = TRANSLATED_PATHS[locale];
-  return list === "all" || list.includes(normalisePath(path));
+  if (list === "all" || list.includes(normalisePath(path))) return true;
+  return PREVIEW_DRAFTS && isDraft(locale, path);
 }
 
 /** Languages that have at least one published page. */
 export const PUBLISHED_LOCALES: Locale[] = LOCALES.filter((l) => {
   const list = TRANSLATED_PATHS[l];
-  return list === "all" || list.length > 0;
+  return list === "all" || list.length > 0 || (PREVIEW_DRAFTS && DRAFT_PATHS[l].length > 0);
 });
 
 /** Languages in which this particular page is published. */

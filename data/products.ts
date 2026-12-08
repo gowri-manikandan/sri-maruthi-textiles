@@ -19,6 +19,8 @@
  * a grey background and need reshooting on white.
  */
 
+import en from "../messages/en.json";
+
 export type TowelType = "plain" | "checked" | "white" | "kora";
 
 export type Towel = {
@@ -53,40 +55,14 @@ export type TowelTypeInfo = {
   band: string;
 };
 
+/* The English label, plural and description live in `towelTypes` in
+   messages/en.json, so they can be translated; pages in another language
+   read them from that language's dictionary instead. */
 export const TOWEL_TYPES: TowelTypeInfo[] = [
-  {
-    key: "plain",
-    label: "Plain",
-    plural: "Plain towels",
-    description: "Solid colours with woven stripe borders.",
-    coverId: "pl-73146",
-    band: "#7A5712",
-  },
-  {
-    key: "checked",
-    label: "Checked",
-    plural: "Checked towels",
-    description: "Bright checks in many colour combinations.",
-    coverId: "ck-888-white",
-    band: "#1A1714",
-  },
-  {
-    key: "white",
-    label: "White",
-    plural: "White towels",
-    description:
-      "Clean white with a coloured stripe, for lodges, salons and daily use.",
-    coverId: "wh-2346",
-    band: "#C9A14A",
-  },
-  {
-    key: "kora",
-    label: "Kora",
-    plural: "Kora towels",
-    description: "Natural unbleached cotton, in the colour cotton comes in.",
-    coverId: "kr-18001-printed",
-    band: "#8C7B62",
-  },
+  { key: "plain", ...en.towelTypes.plain, coverId: "pl-73146", band: "#7A5712" },
+  { key: "checked", ...en.towelTypes.checked, coverId: "ck-888-white", band: "#1A1714" },
+  { key: "white", ...en.towelTypes.white, coverId: "wh-2346", band: "#C9A14A" },
+  { key: "kora", ...en.towelTypes.kora, coverId: "kr-18001-printed", band: "#8C7B62" },
 ];
 
 const BLEND_80_20 = "80% cotton · 20% polyester";

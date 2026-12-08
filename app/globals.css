@@ -456,8 +456,8 @@
   to { stroke-dashoffset: -140; }
 }
 @keyframes up {
-  from { transform: translate(-50%, 140%); }
-  to { transform: translate(-50%, 0); }
+  from { transform: translateY(140%); }
+  to { transform: translateY(0); }
 }
 @keyframes pop {
   0% { transform: scale(1); }
@@ -468,6 +468,19 @@
 /* --- Reduced motion -------------------------------------------------------
    Everything off. Elements animated "both" would otherwise sit at their
    from-state, so the reveal and hero classes are forced visible as well. */
+/* Tamil and Malayalam words are long and their letters wide: at the 36px phone
+   size one word ("வாடிக்கையாளர்கள்") is wider than a 375px screen and the page
+   scrolls sideways. Below 560px their section headings step down to 30px, and
+   a word that still cannot fit may break rather than push the page wider. Left
+   outside @layer so it wins over the text-[36px] utility. (The hero h1 sizes
+   itself from its text length, so it is not included.) */
+@media (width < 560px) {
+  :is(:lang(ta), :lang(ml)) h2 {
+    font-size: 30px;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -20,8 +20,10 @@ function merge<T extends object>(base: T, over: DeepPartial<T> | undefined): T {
   const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
   for (const [key, value] of Object.entries(over)) {
     const current = (base as Record<string, unknown>)[key];
+    /* Arrays (marquee, steps, stats…) are replaced whole: merging them key by
+       key would turn them into plain objects. */
     out[key] =
-      value && typeof value === "object" && current && typeof current === "object"
+      value && typeof value === "object" && !Array.isArray(value) && current && typeof current === "object"
         ? merge(current as object, value as object)
         : value;
   }

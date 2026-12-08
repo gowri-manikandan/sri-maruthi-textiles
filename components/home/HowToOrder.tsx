@@ -35,7 +35,7 @@ export default function HowToOrder({ lang, t, terms, showLink = true }: Props) {
             aria-hidden="true"
             width="100%"
             height="4"
-            className="absolute left-0 top-[31px] hidden overflow-visible min-[960px]:block"
+            className="absolute left-0 top-[31px] hidden overflow-visible min-[560px]:block"
           >
             <line
               className="thread"

@@ -11,6 +11,28 @@
     "dispatchShort": "3–4 days",
     "hours": "9:30 am to 5:30 pm, five days a week"
   },
+  "towelTypes": {
+    "plain": {
+      "label": "Plain",
+      "plural": "Plain towels",
+      "description": "Solid colours with woven stripe borders."
+    },
+    "checked": {
+      "label": "Checked",
+      "plural": "Checked towels",
+      "description": "Bright checks in many colour combinations."
+    },
+    "white": {
+      "label": "White",
+      "plural": "White towels",
+      "description": "Clean white with a coloured stripe, for lodges, salons and daily use."
+    },
+    "kora": {
+      "label": "Kora",
+      "plural": "Kora towels",
+      "description": "Natural unbleached cotton, in the colour cotton comes in."
+    }
+  },
   "header": {
     "wordmark": "Sri Maruthi Textiles",
     "tagline": "TIRUPPUR · SINCE 2005",
@@ -41,7 +63,13 @@
     },
     "fanLabel": "A spread of our towels",
     "stamp": "WOVEN IN TIRUPPUR · SINCE 2005 ·",
-    "badge": "888 · 24 × 48 in"
+    "badge": "888 · 24 × 48 in",
+    "fanAlt": [
+      "18001 printed kora towel, folded",
+      "23 X 46 white towel with red stripe, folded",
+      "73 X 146 maroon plain towel, folded",
+      "888 red and maroon checked towel, folded"
+    ]
   },
   "marquee": [
     "888 Checked",
@@ -58,7 +86,8 @@
   "types": {
     "heading": "What we make",
     "sub": "Four kinds of towel, {count} designs. Tap one to see every design in it.",
-    "count": "{count} designs"
+    "count": "{count} designs",
+    "photoAlt": "{name}, folded"
   },
   "collection": {
     "heading": "Towels our buyers reorder most",
@@ -70,7 +99,8 @@
     "add": "Add to enquiry",
     "added": "Added to enquiry",
     "emptyType": "None of these are {type}.",
-    "seeType": "See all {type}"
+    "seeType": "See all {type}",
+    "photoAlt": "{name}, folded"
   },
   "collectionPage": {
     "heading": "Our towels",

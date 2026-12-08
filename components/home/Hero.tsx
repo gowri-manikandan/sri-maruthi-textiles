@@ -17,13 +17,6 @@ const FAN = [
   { r: "-2deg", style: { left: "22%", top: "170px", width: "46%" }, delay: ".65s, 1.7s" },
 ];
 
-const FAN_ALT = [
-  "18001 printed kora towel, folded",
-  "23 X 46 white towel with red stripe, folded",
-  "73 X 146 maroon plain towel, folded",
-  "888 red and maroon checked towel, folded",
-];
-
 /** Hero — spec section 2. The page's only H1 lives here. */
 export default function Hero({ lang, t, terms }: Props) {
   const towels = HERO_TOWEL_IDS.map((id) => getTowel(id)!);
@@ -63,11 +56,17 @@ export default function Hero({ lang, t, terms }: Props) {
             {t.cta2}
           </a>
         </div>
-        <dl className="rise d5 m-0 mt-3 flex flex-wrap border-t border-rule pt-6">
-          <Fact value={String(TOWEL_COUNT)} label={t.facts.designs} />
-          <Fact value={fill(t.facts.minimum, terms)} label={t.facts.minimumLabel} />
-          <Fact value={fill(t.facts.dispatch, terms)} label={t.facts.dispatchLabel} last />
-        </dl>
+        {/* Every fact has a divider on its left, and the list is pulled left
+            by one divider plus padding inside a clipping box. Whichever fact
+            starts a row, on any width, has its divider clipped away, so a
+            wrapped row never shows a stray line. */}
+        <div className="rise d5 mt-3 overflow-hidden border-t border-rule pt-6">
+          <dl className="m-0 -ml-[17px] flex flex-wrap gap-x-4 gap-y-4 min-[560px]:-ml-[29px] min-[560px]:gap-x-7">
+            <Fact value={String(TOWEL_COUNT)} label={t.facts.designs} />
+            <Fact value={fill(t.facts.minimum, terms)} label={t.facts.minimumLabel} />
+            <Fact value={fill(t.facts.dispatch, terms)} label={t.facts.dispatchLabel} />
+          </dl>
+        </div>
       </div>
 
       <div
@@ -83,7 +82,7 @@ export default function Hero({ lang, t, terms }: Props) {
           >
             <Image
               src={towel.images.folded}
-              alt={FAN_ALT[i]}
+              alt={t.fanAlt[i]}
               width={400}
               height={500}
               sizes="(min-width: 1240px) 260px, (min-width: 960px) 20vw, 42vw"
@@ -103,11 +102,12 @@ export default function Hero({ lang, t, terms }: Props) {
   );
 }
 
-function Fact({ value, label, last }: { value: string; label: string; last?: boolean }) {
+/* dt comes first, as HTML requires; flex-col-reverse shows the number on top. */
+function Fact({ value, label }: { value: string; label: string }) {
   return (
-    <div className={last ? "" : "mr-7 border-r border-rule pr-7"}>
-      <dd className="font-serif m-0 text-[34px] leading-none text-ink">{value}</dd>
+    <div className="flex flex-col-reverse border-l border-rule pl-4 min-[560px]:pl-7">
       <dt className="mt-1.5 text-sm text-muted">{label}</dt>
+      <dd className="font-serif m-0 text-[30px] leading-none text-ink min-[560px]:text-[34px]">{value}</dd>
     </div>
   );
 }

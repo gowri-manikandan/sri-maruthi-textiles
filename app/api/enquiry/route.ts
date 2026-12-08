@@ -48,6 +48,13 @@ export async function POST(request: Request) {
   }
 
   const source = raw as Record<string, unknown>;
+
+  /* Spam trap: "website" is a field people never see (ContactForm.tsx).
+     Bots that fill every field get a normal-looking success, and nothing is
+     sent, so they don't learn to skip it. */
+  if (sanitise(source.website)) {
+    return NextResponse.json({ ok: true });
+  }
   const enquiry: EnquiryPayload = {
     name: sanitise(source.name),
     business: sanitise(source.business),

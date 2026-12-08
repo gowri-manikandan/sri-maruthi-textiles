@@ -12,7 +12,7 @@ import { FOUNDER_PHOTO } from "@/data/about";
 import Towns from "@/components/home/Towns";
 import TypeTiles from "@/components/home/TypeTiles";
 import { alternatesFor, dictionaryFor } from "@/lib/i18n";
-import { isLocale, localePath } from "@/lib/locales";
+import { isDraft, isLocale, localePath } from "@/lib/locales";
 import { notFound } from "next/navigation";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: localePath(lang, "/"),
     },
     twitter: { title: t.meta.title, description: t.meta.description },
+    /* A draft translation shown in preview must never be indexed. */
+    ...(isDraft(lang, "/") && { robots: { index: false, follow: false } }),
   };
 }
 
@@ -44,9 +46,9 @@ export default async function HomePage({ params }: Props) {
       <StructuredData description={t.meta.description} />
       <Hero lang={lang} t={t.hero} terms={t.terms} />
       <Marquee names={t.marquee} />
-      <TypeTiles lang={lang} t={t.types} />
+      <TypeTiles lang={lang} t={t.types} typeText={t.towelTypes} />
       <CollectionFilterProvider>
-        <Collection lang={lang} t={t.collection} />
+        <Collection lang={lang} t={t.collection} typeText={t.towelTypes} />
       </CollectionFilterProvider>
       <LookClosely t={t.close} />
       <Story lang={lang} t={t.story} photoAlt={t.aboutPage.photos[FOUNDER_PHOTO.captionKey]} />

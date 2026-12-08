@@ -33,6 +33,8 @@ export default function ContactForm({ t }: { t: Dictionary["contact"]["form"] })
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    /* The spam trap below; people leave it empty because they never see it. */
+    const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
     const problem = validate();
     if (problem) {
       setError(problem);
@@ -44,7 +46,13 @@ export default function ContactForm({ t }: { t: Dictionary["contact"]["form"] })
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, requirement: need, message: need }),
+        body: JSON.stringify({
+          name,
+          phone,
+          requirement: need,
+          message: need,
+          website,
+        }),
       });
       setStatus(res.ok ? "sent" : "failed");
     } catch {
@@ -71,6 +79,17 @@ export default function ContactForm({ t }: { t: Dictionary["contact"]["form"] })
       className="reveal flex flex-col gap-[18px] rounded-panel bg-white p-9 text-text"
     >
       <h3 className="font-serif m-0 text-[26px] font-medium text-ink">{t.heading}</h3>
+
+      {/* Spam trap: off-screen and skipped by keyboard and screen readers, so
+          only bots fill it in. app/api/enquiry drops anything that has it. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px opacity-0"
+      />
 
       <label htmlFor={`${id}-name`} className="flex flex-col gap-1.5 text-sm font-semibold">
         {t.name}

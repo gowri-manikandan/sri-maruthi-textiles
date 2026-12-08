@@ -104,7 +104,7 @@ export default function AboutPage({ lang, t }: { lang: Locale; t: Dictionary }) 
         </section>
       )}
 
-      <TypeTiles lang={lang} t={t.types} />
+      <TypeTiles lang={lang} t={t.types} typeText={t.towelTypes} />
       <Towns t={t.towns} />
       <Contact t={t.contact} />
     </>

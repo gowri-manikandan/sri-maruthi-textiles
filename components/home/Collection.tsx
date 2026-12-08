@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useCollectionFilter, type Filter } from "@/components/home/CollectionFilter";
 import { TOWEL_GRID_CLASS, TowelCard } from "@/components/towels/TowelCard";
-import { HOMEPAGE_TOWELS, TOWEL_COUNT, TOWEL_TYPES, typeInfo, type Towel } from "@/data/products";
+import { HOMEPAGE_TOWELS, TOWEL_COUNT, TOWEL_TYPES, type Towel } from "@/data/products";
 import { fill, type Dictionary } from "@/lib/i18n";
 import { pageHref, type Locale } from "@/lib/locales";
 
-type Props = { lang: Locale; t: Dictionary["collection"] };
+type Props = { lang: Locale; t: Dictionary["collection"]; typeText: Dictionary["towelTypes"] };
 
 /**
  * "Towels our buyers reorder most" — spec section 5. Shows only the towels
@@ -20,7 +20,7 @@ type Props = { lang: Locale; t: Dictionary["collection"] };
  * engines and slow connections. Filtering only hides the ones that do not
  * match. The filter state lives in CollectionFilter.tsx.
  */
-export default function Collection({ lang, t }: Props) {
+export default function Collection({ lang, t, typeText }: Props) {
   const { filter, setFilter } = useCollectionFilter();
   const matches = (towel: Towel) => filter === "all" || towel.type === filter;
   const shownCount = HOMEPAGE_TOWELS.filter(matches).length;
@@ -28,7 +28,7 @@ export default function Collection({ lang, t }: Props) {
 
   const chips: { key: Filter; label: string }[] = [
     { key: "all", label: t.all },
-    ...presentTypes.map((type) => ({ key: type.key, label: type.label })),
+    ...presentTypes.map((type) => ({ key: type.key, label: typeText[type.key].label })),
   ];
 
   return (
@@ -64,16 +64,16 @@ export default function Collection({ lang, t }: Props) {
           this list: point to that type's full page instead of an empty grid. */}
       {shownCount === 0 && filter !== "all" && (
         <p className="text-muted">
-          {fill(t.emptyType, { type: typeInfo(filter).plural.toLowerCase() })}{" "}
+          {fill(t.emptyType, { type: typeText[filter].plural.toLowerCase() })}{" "}
           <Link href={pageHref(lang, `/collection/${filter}`)} className="font-semibold text-ink hover:text-gold">
-            {fill(t.seeType, { type: typeInfo(filter).plural.toLowerCase() })} →
+            {fill(t.seeType, { type: typeText[filter].plural.toLowerCase() })} →
           </Link>
         </p>
       )}
       <ul className={TOWEL_GRID_CLASS}>
         {HOMEPAGE_TOWELS.map((towel) => (
           <li key={towel.id} data-type={towel.type} hidden={!matches(towel)}>
-            <TowelCard towel={towel} t={t} />
+            <TowelCard towel={towel} t={t} typeLabel={typeText[towel.type].label} />
           </li>
         ))}
       </ul>

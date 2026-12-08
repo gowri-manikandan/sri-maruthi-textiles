@@ -14,7 +14,7 @@ export const TOWEL_GRID_CLASS =
 export const TOWEL_GRID_COMPACT_CLASS =
   "m-0 grid list-none grid-cols-2 gap-3 p-0 min-[560px]:gap-6 min-[960px]:grid-cols-4";
 
-type CardText = { size: string; add: string; added: string };
+type CardText = { size: string; add: string; added: string; photoAlt?: string };
 
 /**
  * One towel card — spec section 5: photo, type badge, name, "Size: …", blend
@@ -31,6 +31,7 @@ export function TowelCard({
   headingLevel = "h3",
   compact = false,
   eager = false,
+  typeLabel,
 }: {
   towel: Towel;
   t: CardText;
@@ -39,6 +40,8 @@ export function TowelCard({
   compact?: boolean;
   /** Load the photo straight away: only for the first card above the fold. */
   eager?: boolean;
+  /** The type badge in the page's language; English from the data otherwise. */
+  typeLabel?: string;
 }) {
   const Heading = headingLevel;
   const type = typeInfo(towel.type);
@@ -52,7 +55,7 @@ export function TowelCard({
         <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
           <Image
             src={towel.images.folded}
-            alt={`${towel.name}, folded`}
+            alt={fill(t.photoAlt ?? "{name}, folded", { name: towel.name })}
             width={400}
             height={500}
             sizes={
@@ -69,7 +72,7 @@ export function TowelCard({
             compact ? "hidden min-[560px]:inline-block" : ""
           }`}
         >
-          {type.label}
+          {typeLabel ?? type.label}
         </span>
       </div>
       <div className={`flex grow flex-col gap-1 ${compact ? "px-3 pb-3 pt-2 min-[560px]:px-5 min-[560px]:pb-5 min-[560px]:pt-3" : "px-5 pb-5 pt-3"}`}>

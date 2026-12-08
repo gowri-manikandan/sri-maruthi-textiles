@@ -28,7 +28,7 @@ export default function SiteFooter({ lang, t, nav }: Props) {
         </p>
         <nav aria-label={t.navLabel} className="flex flex-wrap gap-x-6">
           {links.map((l) => (
-            <a key={l.label} href={l.href} className="inline-flex min-h-11 items-center no-underline hover:text-gold">
+            <a key={l.label} href={l.href} className="inline-flex min-h-11 min-w-11 items-center justify-center no-underline hover:text-gold">
               {l.label}
             </a>
           ))}

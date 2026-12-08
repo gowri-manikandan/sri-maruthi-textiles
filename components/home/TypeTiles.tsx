@@ -4,7 +4,7 @@ import { countByType, getTowel, TOWEL_COUNT, TOWEL_TYPES } from "@/data/products
 import { fill, type Dictionary } from "@/lib/i18n";
 import { pageHref, type Locale } from "@/lib/locales";
 
-type Props = { lang: Locale; t: Dictionary["types"] };
+type Props = { lang: Locale; t: Dictionary["types"]; typeText: Dictionary["towelTypes"] };
 
 /**
  * "What we make" — spec section 4. Four tiles whose counts come from the
@@ -12,7 +12,7 @@ type Props = { lang: Locale; t: Dictionary["types"] };
  * every towel of that type; the homepage list below only shows the popular
  * ones, so filtering it would not match the count on the tile.
  */
-export default function TypeTiles({ lang, t }: Props) {
+export default function TypeTiles({ lang, t, typeText }: Props) {
   const counts = countByType();
 
   return (
@@ -35,7 +35,7 @@ export default function TypeTiles({ lang, t }: Props) {
               <div className="overflow-hidden bg-white px-6 pb-2 pt-6">
                 <Image
                   src={cover.images.folded}
-                  alt={`${cover.name}, folded`}
+                  alt={fill(t.photoAlt, { name: cover.name })}
                   width={400}
                   height={500}
                   sizes="(min-width: 1240px) 250px, (min-width: 960px) 22vw, (min-width: 560px) 45vw, 90vw"
@@ -46,8 +46,8 @@ export default function TypeTiles({ lang, t }: Props) {
                 className="flex flex-col gap-1.5 border-t-4 px-6 pb-6 pt-2"
                 style={{ borderTopColor: type.band }}
               >
-                <span className="font-serif mt-3 text-2xl text-ink">{type.plural}</span>
-                <span className="text-[15px] text-muted">{type.description}</span>
+                <span className="font-serif mt-3 text-2xl text-ink">{typeText[type.key].plural}</span>
+                <span className="text-[15px] text-muted">{typeText[type.key].description}</span>
                 <span className="mt-1.5 text-sm font-semibold text-gold">
                   {fill(t.count, { count: counts[type.key] })} →
                 </span>

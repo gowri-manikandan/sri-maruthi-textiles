@@ -127,6 +127,9 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html
       lang={htmlLang(lang)}
+      /* globals.css scrolls smoothly for in-page anchors; this tells Next to
+         switch it off during page-to-page navigation, as Next 16 expects. */
+      data-scroll-behavior="smooth"
       className={`${fraunces.variable} ${frauncesItalic.variable} ${notoSans.variable} ${notoTamil.variable} ${notoMalayalam.variable}`}
     >
       <body>

@@ -45,7 +45,7 @@ export default function NotFound() {
         </div>
       </section>
 
-      <TypeTiles lang="en" t={t.types} />
+      <TypeTiles lang="en" t={t.types} typeText={t.towelTypes} />
     </>
   );
 }
