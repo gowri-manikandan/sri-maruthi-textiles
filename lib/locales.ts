@@ -34,18 +34,19 @@ export function htmlLang(locale: Locale): string {
  * English page (307, temporary), the language switch is hidden on that page,
  * and the sitemap and hreflang tags leave that language out.
  *
- * Nothing is listed yet: the homepage is drafted (DRAFT_PATHS below) and
- * waiting for review.
+ * The homepage is published in Tamil and Malayalam (native-reviewed
+ * 2026-12-08). Every other page is English only for now.
  */
 const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
   en: "all",
-  ta: [],
-  ml: [],
+  ta: ["/"],
+  ml: ["/"],
 };
 
 /**
- * Drafted translations waiting for a native speaker's review (drafted
- * 2026-12-04). They stay hidden, exactly like untranslated pages, unless
+ * Drafted translations waiting for a native speaker's review. None right
+ * now: the homepage drafts (2026-12-04) were reviewed and published. Drafts
+ * stay hidden, exactly like untranslated pages, unless
  * NEXT_PUBLIC_TRANSLATION_PREVIEW=1 is set: set it on your own machine, or
  * for Vercel's *Preview* environment only, so a reviewer can read the drafts
  * on the real page. Never set it for Production. Draft pages are noindex
@@ -53,8 +54,8 @@ const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
  */
 const DRAFT_PATHS: Record<Locale, readonly string[]> = {
   en: [],
-  ta: ["/"],
-  ml: ["/"],
+  ta: [],
+  ml: [],
 };
 const PREVIEW_DRAFTS = process.env.NEXT_PUBLIC_TRANSLATION_PREVIEW === "1";
 
