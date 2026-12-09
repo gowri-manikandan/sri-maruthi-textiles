@@ -22,8 +22,8 @@
  *
  * Colours: the old catalogue's lists, confirmed as they are 2026-12-08.
  *
- * TODO: the two black-check photos (30 X 60 black and 70 X 140) were shot on a grey
- * background and need reshooting on white.
+ * Photos: all on white. The 30 X 60 black and 70 X 140 black were reshot
+ * 2026-12-09; their files carry a "-w" suffix so no cached grey shot is served.
  */
 
 import en from "../messages/en.json";
@@ -308,7 +308,7 @@ const INPUT: TowelInput[] = [
     size: "26 × 52 in",
     blend: BLEND_80_20,
     colours: FIVE_ROYAL_VIOLET,
-    images: { folded: "/images/products/smt-ck-3060bk.webp" }, // TODO reshoot on white
+    images: { folded: "/images/products/smt-ck-3060bk-w.webp" },
   },
   {
     id: "ck-70140-black",
@@ -318,7 +318,7 @@ const INPUT: TowelInput[] = [
     size: "28 × 56 in",
     blend: BLEND_80_20,
     colours: FIVE_ROYAL_VIOLET,
-    images: { folded: "/images/products/smt-ck-70140bk.webp" }, // TODO reshoot on white
+    images: { folded: "/images/products/smt-ck-70140bk-w.webp" },
   },
 
   // ---------------------------------------------------------------- White
