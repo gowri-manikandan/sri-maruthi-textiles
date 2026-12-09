@@ -50,15 +50,15 @@ const REST_OF_SITE = [
 ] as const;
 const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
   en: "all",
-  ta: ["/"],
-  // Malayalam rest of the site: native review applied 2026-12-09.
+  // Rest of the site: native reviews applied 2026-12-09.
+  ta: ["/", ...REST_OF_SITE],
   ml: ["/", ...REST_OF_SITE],
 };
 
 /**
- * Drafted translations waiting for a native speaker's review: the Tamil
- * rest of the site, drafted 2026-12-09 (the homepages were reviewed and
- * published 2026-12-08; the Malayalam rest of the site 2026-12-09). Drafts stay hidden, exactly like untranslated pages, unless
+ * Drafted translations waiting for a native speaker's review. Empty for now:
+ * the homepages were reviewed and published 2026-12-08, the rest of the site
+ * 2026-12-09. Add new ta/ml pages here first. Drafts stay hidden, exactly like untranslated pages, unless
  * NEXT_PUBLIC_TRANSLATION_PREVIEW=1 is set: set it on your own machine, or
  * for Vercel's *Preview* environment only, so a reviewer can read the drafts
  * on the real page. Never set it for Production. Draft pages are noindex
@@ -66,7 +66,7 @@ const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
  */
 const DRAFT_PATHS: Record<Locale, readonly string[]> = {
   en: [],
-  ta: REST_OF_SITE,
+  ta: [],
   ml: [],
 };
 const PREVIEW_DRAFTS = process.env.NEXT_PUBLIC_TRANSLATION_PREVIEW === "1";
