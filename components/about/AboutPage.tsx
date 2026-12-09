@@ -7,7 +7,7 @@ import TypeTiles from "@/components/home/TypeTiles";
 import JsonLd from "@/components/JsonLd";
 import { FOUNDER_PHOTO, MILL_PHOTOS } from "@/data/about";
 import { fill, type Dictionary } from "@/lib/i18n";
-import type { Locale } from "@/lib/locales";
+import { localePath, pageHref, type Locale } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/site";
  */
 export default function AboutPage({ lang, t }: { lang: Locale; t: Dictionary }) {
   const p = t.aboutPage;
-  const crumbs = [{ label: p.home, href: "/" }, { label: p.metaTitle }];
+  const crumbs = [{ label: p.home, href: pageHref(lang, "/") }, { label: p.metaTitle }];
 
   return (
     <>
@@ -32,15 +32,15 @@ export default function AboutPage({ lang, t }: { lang: Locale; t: Dictionary }) 
             "@type": "AboutPage",
             name: p.heading,
             description: p.metaDescription,
-            url: `${SITE_URL}/about`,
+            url: `${SITE_URL}${localePath(lang, "/about")}`,
             about: { "@id": `${SITE_URL}/#business` },
           },
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: p.home, item: SITE_URL },
-              { "@type": "ListItem", position: 2, name: p.metaTitle, item: `${SITE_URL}/about` },
+              { "@type": "ListItem", position: 1, name: p.home, item: `${SITE_URL}${pageHref(lang, "/")}` },
+              { "@type": "ListItem", position: 2, name: p.metaTitle, item: `${SITE_URL}${localePath(lang, "/about")}` },
             ],
           },
         ]}

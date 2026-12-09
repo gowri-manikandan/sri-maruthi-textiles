@@ -2,6 +2,7 @@ import Breadcrumb from "@/components/collection/Breadcrumb";
 import { WhatsAppIcon } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import type { Dictionary } from "@/lib/i18n";
+import { localePath, pageHref, type Locale } from "@/lib/locales";
 import { contact, SITE_URL, whatsappHref } from "@/lib/site";
 
 /**
@@ -11,10 +12,13 @@ import { contact, SITE_URL, whatsappHref } from "@/lib/site";
  * kept, invoice details live in the billing software, and deletion requests
  * come in on WhatsApp. Change `privacyPage` in messages/en.json (and the
  * "updated" date) if any of that changes.
+ *
+ * The WhatsApp delete request (deleteMessage) stays in English in every
+ * language, like the enquiry message, because it is read by staff.
  */
-export default function PrivacyPage({ t }: { t: Dictionary }) {
+export default function PrivacyPage({ lang, t }: { lang: Locale; t: Dictionary }) {
   const p = t.privacyPage;
-  const crumbs = [{ label: p.home, href: "/" }, { label: p.heading }];
+  const crumbs = [{ label: p.home, href: pageHref(lang, "/") }, { label: p.heading }];
 
   return (
     <>
@@ -23,8 +27,8 @@ export default function PrivacyPage({ t }: { t: Dictionary }) {
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: p.home, item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: p.heading, item: `${SITE_URL}/privacy` },
+            { "@type": "ListItem", position: 1, name: p.home, item: `${SITE_URL}${pageHref(lang, "/")}` },
+            { "@type": "ListItem", position: 2, name: p.heading, item: `${SITE_URL}${localePath(lang, "/privacy")}` },
           ],
         }}
       />

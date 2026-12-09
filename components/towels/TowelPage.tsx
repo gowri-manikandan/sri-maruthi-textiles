@@ -12,10 +12,10 @@ import {
   relatedTowels,
   towelPath,
   towelPhotos,
-  typeInfo,
   type Towel,
 } from "@/data/products";
 import { fill, type Dictionary } from "@/lib/i18n";
+import { localePath, pageHref, type Locale } from "@/lib/locales";
 import { contact, SITE_URL, whatsappHref } from "@/lib/site";
 
 /**
@@ -24,22 +24,24 @@ import { contact, SITE_URL, whatsappHref } from "@/lib/site";
  * "Add to enquiry", "Ask about this towel on WhatsApp" and "Share this
  * towel", plus the model's colours (confirmed 2026-12-08). Extra photos
  * appear only once added, related towels only when the type has others.
- * English only for now.
+ * The page text follows its language; the towel's name, size, blend and
+ * colours stay English on purpose (staff use them in WhatsApp orders).
  */
-export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary }) {
+export default function TowelPage({ lang, towel, t }: { lang: Locale; towel: Towel; t: Dictionary }) {
   const p = t.towelPage;
   const c = t.collectionPage;
-  const info = typeInfo(towel.type);
+  const info = t.towelTypes[towel.type];
+  const look = t.towelLooks[towel.id as keyof Dictionary["towelLooks"]];
   const path = towelPath(towel);
-  const typePath = `/collection/${towel.type}`;
+  const typePath = pageHref(lang, `/collection/${towel.type}`);
   const related = relatedTowels(towel);
   const photoLabel = { folded: p.photoFolded, flat: p.photoFlat, closeUp: p.photoCloseUp };
   const photos = towelPhotos(towel).map((ph) => ({ src: ph.src, label: photoLabel[ph.kind] }));
   const size = fill(t.collection.size, { size: towel.size });
 
   const crumbs = [
-    { label: c.home, href: "/" },
-    { label: c.heading, href: "/collection" },
+    { label: c.home, href: pageHref(lang, "/") },
+    { label: c.heading, href: pageHref(lang, "/collection") },
     { label: info.plural, href: typePath },
     { label: towel.name },
   ];
@@ -54,7 +56,7 @@ export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary })
             "@type": "ListItem",
             position: i + 1,
             name: crumb.label,
-            item: `${SITE_URL}${crumb.href ?? path}`,
+            item: `${SITE_URL}${crumb.href ?? localePath(lang, path)}`,
           })),
         }}
       />
@@ -78,7 +80,7 @@ export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary })
             </h1>
             <p className="mb-0 mt-4 text-[21px] font-medium text-ink">{size}</p>
             <p className="m-0 text-[15px] text-muted">{towel.blend}</p>
-            <p className="mb-0 mt-5 max-w-[500px] text-lg text-text-soft">{towel.look}</p>
+            <p className="mb-0 mt-5 max-w-[500px] text-lg text-text-soft">{look}</p>
 
             {towel.colours.length > 0 && (
               <div className="mt-5">
@@ -120,7 +122,7 @@ export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary })
               ))}
             </ul>
             <Link
-              href="/how-to-order"
+              href={pageHref(lang, "/how-to-order")}
               className="mt-2 inline-flex min-h-11 items-center text-[15px] font-semibold text-ink hover:text-gold"
             >
               {t.order.link} →
@@ -134,16 +136,22 @@ export default function TowelPage({ towel, t }: { towel: Towel; t: Dictionary })
           <div className="wrap">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <h2 id="related-heading" className="font-serif m-0 text-[32px] font-medium leading-[1.1] text-ink min-[560px]:text-[40px]">
-                {fill(p.related, { type: info.plural.toLowerCase() })}
+                {fill(p.related, { type: info.plural.toLowerCase(), label: info.label.toLowerCase() })}
               </h2>
               <Link href={typePath} className="inline-flex min-h-11 items-center text-[15px] font-semibold text-ink hover:text-gold">
-                {fill(p.seeAllType, { type: info.plural.toLowerCase() })} →
+                {fill(p.seeAllType, { type: info.plural.toLowerCase(), label: info.label.toLowerCase() })} →
               </Link>
             </div>
             <ul className={TOWEL_GRID_COMPACT_CLASS}>
               {related.map((other) => (
                 <li key={other.id}>
-                  <TowelCard towel={other} t={t.collection} compact />
+                  <TowelCard
+                    towel={other}
+                    t={t.collection}
+                    compact
+                    typeLabel={t.towelTypes[other.type].label}
+                    lang={lang}
+                  />
                 </li>
               ))}
             </ul>

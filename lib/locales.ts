@@ -36,17 +36,29 @@ export function htmlLang(locale: Locale): string {
  *
  * The homepage is published in Tamil and Malayalam (native-reviewed
  * 2026-12-08). Every other page is English only for now.
+ *
+ * An entry ending in "/*" covers every page under it ("/towels/*" is all 33
+ * towel pages); an unknown slug under it is still a 404.
  */
+const REST_OF_SITE = [
+  "/collection",
+  "/collection/*",
+  "/towels/*",
+  "/how-to-order",
+  "/about",
+  "/privacy",
+] as const;
 const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
   en: "all",
   ta: ["/"],
-  ml: ["/"],
+  // Malayalam rest of the site: native review applied 2026-12-09.
+  ml: ["/", ...REST_OF_SITE],
 };
 
 /**
- * Drafted translations waiting for a native speaker's review. None right
- * now: the homepage drafts (2026-12-04) were reviewed and published. Drafts
- * stay hidden, exactly like untranslated pages, unless
+ * Drafted translations waiting for a native speaker's review: the Tamil
+ * rest of the site, drafted 2026-12-09 (the homepages were reviewed and
+ * published 2026-12-08; the Malayalam rest of the site 2026-12-09). Drafts stay hidden, exactly like untranslated pages, unless
  * NEXT_PUBLIC_TRANSLATION_PREVIEW=1 is set: set it on your own machine, or
  * for Vercel's *Preview* environment only, so a reviewer can read the drafts
  * on the real page. Never set it for Production. Draft pages are noindex
@@ -54,7 +66,7 @@ const TRANSLATED_PATHS: Record<Locale, "all" | readonly string[]> = {
  */
 const DRAFT_PATHS: Record<Locale, readonly string[]> = {
   en: [],
-  ta: [],
+  ta: REST_OF_SITE,
   ml: [],
 };
 const PREVIEW_DRAFTS = process.env.NEXT_PUBLIC_TRANSLATION_PREVIEW === "1";
@@ -64,18 +76,33 @@ function normalisePath(path: string): string {
   return clean.length > 1 ? clean.replace(/\/+$/, "") : clean;
 }
 
+/** Does `path` match one of `list`: exactly, or under a "/prefix/*" entry? */
+function listed(list: readonly string[], path: string): boolean {
+  const clean = normalisePath(path);
+  return list.some((entry) =>
+    entry.endsWith("/*") ? clean.startsWith(entry.slice(0, -1)) : entry === clean,
+  );
+}
+
 /** Is `path` a draft translation in `locale` (not yet reviewed)? */
 export function isDraft(locale: Locale, path: string): boolean {
   const list = TRANSLATED_PATHS[locale];
-  const clean = normalisePath(path);
-  return list !== "all" && !list.includes(clean) && DRAFT_PATHS[locale].includes(clean);
+  return list !== "all" && !listed(list, path) && listed(DRAFT_PATHS[locale], path);
 }
 
 /** Is `path` published in `locale`? Drafts count only in preview. */
 export function isPublished(locale: Locale, path: string): boolean {
   const list = TRANSLATED_PATHS[locale];
-  if (list === "all" || list.includes(normalisePath(path))) return true;
+  if (list === "all" || listed(list, path)) return true;
   return PREVIEW_DRAFTS && isDraft(locale, path);
+}
+
+/**
+ * Metadata for a draft page, which is noindex even in preview. Spread into
+ * a page's generateMetadata result: `...draftRobots(lang, "/about")`.
+ */
+export function draftRobots(locale: Locale, path: string) {
+  return isDraft(locale, path) ? { robots: { index: false, follow: false } } : {};
 }
 
 /** Languages that have at least one published page. */

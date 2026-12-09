@@ -4,11 +4,13 @@ import CollectionBrowser from "@/components/collection/CollectionBrowser";
 import TypeChips from "@/components/collection/TypeChips";
 import Contact from "@/components/home/Contact";
 import JsonLd from "@/components/JsonLd";
-import { activeTypes, ACTIVE_TOWELS, countByType, towelPath, typeInfo, type TowelType } from "@/data/products";
+import { activeTypes, ACTIVE_TOWELS, countByType, towelDescription, towelPath, type TowelType } from "@/data/products";
 import { fill, type Dictionary } from "@/lib/i18n";
+import { localePath, pageHref, type Locale } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
 type Props = {
+  lang: Locale;
   /** null for /collection, a type for /collection/[type]. */
   type: TowelType | null;
   t: Dictionary;
@@ -22,22 +24,23 @@ export function countText(t: Dictionary["collectionPage"], count: number): strin
 /**
  * Body of /collection and the four /collection/[type] pages: breadcrumb,
  * heading, intro, generated count, type chips, search and the towel grid,
- * then the contact section. English only for now (decided 2026-11-22).
+ * then the contact section. Type names, links and the towel cards follow the
+ * page's language; towel names, sizes and blends stay English on purpose.
  */
-export default function CollectionPage({ type, t }: Props) {
+export default function CollectionPage({ lang, type, t }: Props) {
   const c = t.collectionPage;
-  const info = type ? typeInfo(type) : null;
+  const info = type ? t.towelTypes[type] : null;
   const count = type ? countByType()[type] : ACTIVE_TOWELS.length;
   const path = type ? `/collection/${type}` : "/collection";
   const towels = type ? ACTIVE_TOWELS.filter((towel) => towel.type === type) : ACTIVE_TOWELS;
 
   const crumbs = info
     ? [
-        { label: c.home, href: "/" },
-        { label: c.heading, href: "/collection" },
+        { label: c.home, href: pageHref(lang, "/") },
+        { label: c.heading, href: pageHref(lang, "/collection") },
         { label: info.plural },
       ]
-    : [{ label: c.home, href: "/" }, { label: c.heading }];
+    : [{ label: c.home, href: pageHref(lang, "/") }, { label: c.heading }];
 
   const jsonLd = [
     {
@@ -45,7 +48,7 @@ export default function CollectionPage({ type, t }: Props) {
       "@type": "CollectionPage",
       name: info ? info.plural : c.heading,
       description: info ? info.description : c.intro,
-      url: `${SITE_URL}${path}`,
+      url: `${SITE_URL}${localePath(lang, path)}`,
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: towels.length,
@@ -53,8 +56,8 @@ export default function CollectionPage({ type, t }: Props) {
           "@type": "ListItem",
           position: i + 1,
           name: towel.name,
-          url: `${SITE_URL}${towelPath(towel)}`,
-          description: towel.description,
+          url: `${SITE_URL}${pageHref(lang, towelPath(towel))}`,
+          description: towelDescription(towel, t.towelLooks[towel.id as keyof Dictionary["towelLooks"]], t.collection.size),
           image: `${SITE_URL}${towel.images.folded}`,
         })),
       },
@@ -66,7 +69,7 @@ export default function CollectionPage({ type, t }: Props) {
         "@type": "ListItem",
         position: i + 1,
         name: crumb.label,
-        item: `${SITE_URL}${crumb.href ?? path}`,
+        item: `${SITE_URL}${crumb.href ?? localePath(lang, path)}`,
       })),
     },
   ];
@@ -84,7 +87,13 @@ export default function CollectionPage({ type, t }: Props) {
         </p>
         <p className="mb-8 mt-3 text-[15px] font-semibold text-gold">{countText(c, count)}</p>
 
-        <TypeChips current={type ?? "all"} allLabel={t.collection.all} label={c.typesLabel} />
+        <TypeChips
+          lang={lang}
+          current={type ?? "all"}
+          allLabel={t.collection.all}
+          label={c.typesLabel}
+          typeText={t.towelTypes}
+        />
 
         {count === 0 && info ? (
           <div className="rounded-card border border-border bg-band p-6">
@@ -92,15 +101,15 @@ export default function CollectionPage({ type, t }: Props) {
             <ul className="mb-0 mt-4 flex list-none flex-wrap gap-2.5 p-0">
               {activeTypes().map((other) => (
                 <li key={other.key}>
-                  <Link href={`/collection/${other.key}`} className="chip no-underline">
-                    {other.plural}
+                  <Link href={pageHref(lang, `/collection/${other.key}`)} className="chip no-underline">
+                    {t.towelTypes[other.key].plural}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
         ) : (
-          <CollectionBrowser type={type} t={c} cardT={t.collection} />
+          <CollectionBrowser lang={lang} type={type} t={c} cardT={t.collection} typeText={t.towelTypes} />
         )}
       </section>
       <Contact t={t.contact} />

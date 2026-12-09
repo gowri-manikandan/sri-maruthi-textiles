@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import HowToOrderPage from "@/components/howto/HowToOrderPage";
 import { alternatesFor, dictionaryFor, fill } from "@/lib/i18n";
-import { isLocale } from "@/lib/locales";
+import { draftRobots, isLocale } from "@/lib/locales";
 
 /**
- * /how-to-order — ordering steps and terms. English only for now. The old
+ * /how-to-order — ordering steps and terms. Each published language. The old
  * /wholesale-cotton-towels URL redirects here (next.config.ts).
  */
 type Props = { params: Promise<{ lang: string }> };
@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: alternatesFor(lang, "/how-to-order"),
     openGraph: { title, description, url: "/how-to-order" },
+    ...draftRobots(lang, "/how-to-order"),
   };
 }
 

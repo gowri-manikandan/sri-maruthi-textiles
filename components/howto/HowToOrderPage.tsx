@@ -4,7 +4,7 @@ import Contact from "@/components/home/Contact";
 import HowToOrder from "@/components/home/HowToOrder";
 import JsonLd from "@/components/JsonLd";
 import { fill, type Dictionary } from "@/lib/i18n";
-import type { Locale } from "@/lib/locales";
+import { localePath, pageHref, type Locale } from "@/lib/locales";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -21,7 +21,7 @@ import { SITE_URL } from "@/lib/site";
  */
 export default function HowToOrderPage({ lang, t }: { lang: Locale; t: Dictionary }) {
   const p = t.howToOrderPage;
-  const crumbs = [{ label: p.home, href: "/" }, { label: p.heading }];
+  const crumbs = [{ label: p.home, href: pageHref(lang, "/") }, { label: p.heading }];
 
   return (
     <>
@@ -30,8 +30,8 @@ export default function HowToOrderPage({ lang, t }: { lang: Locale; t: Dictionar
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: p.home, item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: p.heading, item: `${SITE_URL}/how-to-order` },
+            { "@type": "ListItem", position: 1, name: p.home, item: `${SITE_URL}${pageHref(lang, "/")}` },
+            { "@type": "ListItem", position: 2, name: p.heading, item: `${SITE_URL}${localePath(lang, "/how-to-order")}` },
           ],
         }}
       />
@@ -73,7 +73,7 @@ export default function HowToOrderPage({ lang, t }: { lang: Locale; t: Dictionar
             <h2 className="font-serif m-0 text-[30px] font-medium leading-[1.15] text-ink">{p.buildHeading}</h2>
             <p className="mb-0 mt-2 text-text-soft">{p.buildBody}</p>
           </div>
-          <Link href="/collection" className="btn btn-ink shrink-0">
+          <Link href={pageHref(lang, "/collection")} className="btn btn-ink shrink-0">
             {p.buildCta} →
           </Link>
         </div>

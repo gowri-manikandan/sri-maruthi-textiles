@@ -3,6 +3,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { ACTIVE_TOWELS, getTowelBySlug, typeInfo } from "@/data/products";
+import { PUBLISHED_LOCALES } from "@/lib/locales";
 
 /**
  * Share image for a towel page — what WhatsApp shows when someone pastes the
@@ -18,7 +19,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/jpeg";
 
 export function generateStaticParams() {
-  return ACTIVE_TOWELS.map((towel) => ({ lang: "en", slug: towel.slug }));
+  /* The image is the same in every language: towel names, sizes and blends
+     are English on purpose. */
+  return PUBLISHED_LOCALES.flatMap((lang) => ACTIVE_TOWELS.map((towel) => ({ lang, slug: towel.slug })));
 }
 
 async function font(file: string): Promise<ArrayBuffer | null> {

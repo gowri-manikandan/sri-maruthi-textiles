@@ -9,8 +9,11 @@
  *   a black and a white towel, 10001 has two designs, and 18001 is a plain, a
  *   checked and two kora towels. `id` therefore follows the image code and
  *   is unique; `slug` is the readable URL-safe form.
- * - `description` is "Size · one sentence on how it looks · blend", built from
- *   `look` so the three parts can never drift apart.
+ * - `look` is one sentence on how the towel looks. It lives in messages
+ *   (`towelLooks`, keyed by id) so it can be translated; English is read here.
+ * - `description` is "Size · look · blend", built from `look` so the three
+ *   parts can never drift apart. English; pages build their own with
+ *   `towelDescription` in the page's language.
  * - `active` lets a towel be hidden if the legal reservation check requires
  *   it, without deleting its record.
  *
@@ -37,7 +40,7 @@ export type Towel = {
   /** Shown on the towel page and matched by search. */
   colours: string[];
   images: { folded: string; flat?: string; closeUp?: string };
-  /** One sentence on how the towel looks; feeds `description`. */
+  /** One sentence on how the towel looks, in English (messages towelLooks). */
   look: string;
   description: string;
   popular?: boolean;
@@ -77,7 +80,8 @@ const FIVE_ROYAL_VIOLET = [...FIVE, "Royal Blue", "Violet"];
 /* 190 is woven in two colours; each entry is one pair. */
 const DUAL_TONE = ["Red / Royal Blue", "Maroon / Cyan Blue", "Olive Green / Violet", "Navy Blue / Rose"];
 
-type TowelInput = Omit<Towel, "description" | "active"> & { active?: boolean };
+type TowelInput = Omit<Towel, "description" | "active" | "look"> & { active?: boolean };
+type TowelId = keyof typeof en.towelLooks;
 
 const INPUT: TowelInput[] = [
   // ---------------------------------------------------------------- Plain
@@ -90,7 +94,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-pl-73146.webp" },
-    look: "Solid colour with a narrow white stripe border at each end.",
     popular: true,
   },
   {
@@ -102,7 +105,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FOUR,
     images: { folded: "/images/products/smt-pl-4590.webp" },
-    look: "A compact solid-colour towel with a white stripe border.",
   },
   {
     id: "pl-70",
@@ -113,7 +115,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE_VIOLET,
     images: { folded: "/images/products/smt-pl-70.webp" },
-    look: "Solid colour with flat woven borders at both ends.",
   },
   {
     id: "pl-90",
@@ -124,7 +125,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE_VIOLET,
     images: { folded: "/images/products/smt-pl-90.webp" },
-    look: "Solid colour with a double white stripe at each end.",
   },
   {
     id: "pl-16001",
@@ -135,7 +135,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE_VIOLET,
     images: { folded: "/images/products/smt-pl-16001.webp" },
-    look: "A larger solid-colour towel with a closely woven surface.",
   },
   {
     id: "pl-18001",
@@ -146,7 +145,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-pl-18001.webp" },
-    look: "Our largest solid-colour towel, with a thick woven border.",
   },
   {
     id: "pl-190",
@@ -157,7 +155,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: DUAL_TONE,
     images: { folded: "/images/products/smt-pl-190.webp" },
-    look: "Two contrasting colours woven together, with a striped border.",
   },
 
   // -------------------------------------------------------------- Checked
@@ -170,7 +167,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-222.webp" },
-    look: "Small checks on a white ground with a bold striped border.",
   },
   {
     id: "ck-222-black",
@@ -181,7 +177,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-222-black.webp" },
-    look: "Small checks with black lines and a striped border.",
   },
   {
     id: "ck-888-black",
@@ -192,7 +187,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-888.webp" },
-    look: "Large checks in two colours, outlined in black, with a striped border.",
   },
   {
     id: "ck-888-white",
@@ -203,7 +197,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-888-white.webp" },
-    look: "Large checks in two colours, outlined in white, with a striped border.",
   },
   {
     id: "ck-555",
@@ -214,7 +207,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FOUR,
     images: { folded: "/images/products/smt-ck-555.webp" },
-    look: "Checks woven from four colours, with a matching border.",
   },
   {
     id: "ck-10001-d1",
@@ -225,7 +217,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-10001.webp" },
-    look: "Fine checks with a wide striped border.",
   },
   {
     id: "ck-10001-d2",
@@ -236,7 +227,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-10001-d2.webp" },
-    look: "Fine checks in a second colour arrangement, with a striped border.",
   },
   {
     id: "ck-175",
@@ -247,7 +237,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-175.webp" },
-    look: "A larger checked towel with a wide woven end border.",
   },
   {
     id: "ck-15001",
@@ -258,7 +247,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FOUR,
     images: { folded: "/images/products/smt-ck-15001.webp" },
-    look: "Closely set checks with a striped border on a larger towel.",
   },
   {
     id: "ck-120",
@@ -269,7 +257,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-120.webp" },
-    look: "Even square checks with a neat striped border.",
     popular: true,
   },
   {
@@ -281,7 +268,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-150.webp" },
-    look: "Bright checks with a striped border and stitched ends.",
     popular: true,
   },
   {
@@ -293,7 +279,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FOUR,
     images: { folded: "/images/products/smt-ck-12001.webp" },
-    look: "Medium checks with a plain band at each end.",
   },
   {
     id: "ck-3060-nis",
@@ -304,7 +289,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE_ROYAL_VIOLET,
     images: { folded: "/images/products/smt-ck-3060nis.webp" },
-    look: "A patterned check with woven border bands.",
   },
   {
     id: "ck-18001",
@@ -315,7 +299,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE,
     images: { folded: "/images/products/smt-ck-18001.webp" },
-    look: "Our largest checked towel, with a wide striped border.",
   },
   {
     id: "ck-3060-black",
@@ -326,7 +309,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE_ROYAL_VIOLET,
     images: { folded: "/images/products/smt-ck-3060bk.webp" }, // TODO reshoot on white
-    look: "Checks framed by a black border along the sides.",
   },
   {
     id: "ck-70140-black",
@@ -337,7 +319,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: FIVE_ROYAL_VIOLET,
     images: { folded: "/images/products/smt-ck-70140bk.webp" }, // TODO reshoot on white
-    look: "A wide checked towel with black side borders.",
   },
 
   // ---------------------------------------------------------------- White
@@ -350,7 +331,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-2040.webp" },
-    look: "Our smallest white towel, with a single coloured stripe at each end.",
   },
   {
     id: "wh-2346",
@@ -361,7 +341,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-2346.webp" },
-    look: "Plain white with a single red stripe near each end.",
   },
   {
     id: "wh-2550",
@@ -372,7 +351,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-2550.webp" },
-    look: "Plain white with a coloured stripe at each end.",
   },
   {
     id: "wh-2754",
@@ -383,7 +361,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-2754.webp" },
-    look: "Plain white with a coloured stripe and a flat woven hem.",
   },
   {
     id: "wh-2001",
@@ -394,7 +371,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-2001.webp" },
-    look: "Crisp white with a single coloured stripe at each end.",
   },
   {
     id: "wh-4001",
@@ -405,7 +381,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-4001.webp" },
-    look: "A larger white towel with a coloured stripe at each end.",
   },
   {
     id: "wh-3060",
@@ -416,7 +391,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-3060.webp" },
-    look: "A larger white towel with a single coloured stripe.",
     popular: true,
   },
   {
@@ -428,7 +402,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_80_20,
     colours: ["White"],
     images: { folded: "/images/products/smt-wh-3468.webp" },
-    look: "Our largest white towel, with a coloured stripe at each end.",
   },
 
   // ----------------------------------------------------------------- Kora
@@ -441,7 +414,6 @@ const INPUT: TowelInput[] = [
     blend: BLEND_85_15,
     colours: ["Natural Kora"],
     images: { folded: "/images/products/smt-kr-18001p.webp" },
-    look: "Natural unbleached cotton with a small printed motif in one corner.",
   },
   {
     id: "kr-18001",
@@ -452,17 +424,27 @@ const INPUT: TowelInput[] = [
     blend: BLEND_85_15,
     colours: ["Natural Kora"],
     images: { folded: "/images/products/smt-kr-18001n.webp" },
-    look: "Natural unbleached cotton, plain, in the colour cotton comes in.",
   },
 ];
 
-export const TOWELS: Towel[] = INPUT.map((t) => ({
-  ...t,
-  active: t.active ?? true,
-  /* The look sentence ends with a full stop; drop it here so the joined line
-     does not read "border. · 80% cotton". */
-  description: `Size: ${t.size} · ${t.look.replace(/\.$/, "")} · ${t.blend}`,
-}));
+/**
+ * "Size: 26 × 52 in · Solid colour … · 80% cotton · 20% polyester". The look
+ * sentence ends with a full stop; it is dropped so the joined line does not
+ * read "border. · 80% cotton". `sizeTemplate` is collection.size, "Size: {size}".
+ */
+export function towelDescription(
+  towel: Pick<Towel, "size" | "blend">,
+  look: string,
+  sizeTemplate = en.collection.size,
+): string {
+  return `${sizeTemplate.replace("{size}", towel.size)} · ${look.replace(/[.।]$/, "")} · ${towel.blend}`;
+}
+
+export const TOWELS: Towel[] = INPUT.map((t) => {
+  const look = en.towelLooks[t.id as TowelId];
+  if (!look) throw new Error(`messages/en.json: towelLooks is missing "${t.id}"`);
+  return { ...t, active: t.active ?? true, look, description: towelDescription(t, look) };
+});
 
 /* Guard against the id collisions this file exists to avoid. */
 if (process.env.NODE_ENV !== "production") {
@@ -567,11 +549,20 @@ export function activeTypes(): TowelTypeInfo[] {
 /**
  * The active types as words, e.g. "plain, checked, white and kora". Built
  * from the data so copy never claims a type that has been switched off.
+ * `labels` gives each type's word in the page's language, and `join` how the
+ * last word is added ("{rest} and {last}"; collectionPage.listJoin).
  */
-export function typeListText(): string {
-  const words = activeTypes().map((t) => t.label.toLowerCase());
+export function typeListText(
+  labels: Record<TowelType, string> = Object.fromEntries(
+    TOWEL_TYPES.map((t) => [t.key, t.label.toLowerCase()]),
+  ) as Record<TowelType, string>,
+  join = "{rest} and {last}",
+): string {
+  const words = activeTypes().map((t) => labels[t.key]);
   if (words.length <= 1) return words.join("");
-  return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
+  return join
+    .replace("{rest}", words.slice(0, -1).join(", "))
+    .replace("{last}", words[words.length - 1]);
 }
 
 function normaliseSearch(value: string): string {
@@ -580,7 +571,9 @@ function normaliseSearch(value: string): string {
     .replace(/×/g, "x")
     .replace(/\bchecks?\b|\bchequered\b/g, "checked")
     .replace(/\btowels\b/g, "towel")
-    .replace(/[^a-z0-9]+/g, " ")
+    /* Letters in any script: Tamil and Malayalam vowel signs are marks (\p{M}),
+       so they are kept too, or "செக்டு" would be cut into pieces. */
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim();
 }
 
@@ -588,14 +581,15 @@ function normaliseSearch(value: string): string {
  * Search for the collection pages: model number, trade name, size or type.
  * Every word of the query must appear; spaces are ignored when matching, so
  * "30x60", "30 X 60" and "3060" all find "30 X 60 White Bath Towel", and
- * "maroon checked" finds the checked towels that come in maroon.
+ * "maroon checked" finds the checked towels that come in maroon. `typeWords`
+ * adds the type's name in the page's language ("செக்டு", "ചെക്ക്").
  */
-export function matchesTowelSearch(towel: Towel, rawQuery: string): boolean {
+export function matchesTowelSearch(towel: Towel, rawQuery: string, typeWords: string[] = []): boolean {
   const query = normaliseSearch(rawQuery);
   if (!query) return true;
   const info = typeInfo(towel.type);
   const compact = normaliseSearch(
-    [towel.name, towel.size, towel.slug, towel.id, info.label, info.plural, ...towel.colours].join(" "),
+    [towel.name, towel.size, towel.slug, towel.id, info.label, info.plural, ...typeWords, ...towel.colours].join(" "),
   ).replace(/ /g, "");
   /* Also match sizes typed without the "x": "3060" for "30x60". */
   const haystack = `${compact} ${compact.replace(/(\d)x(\d)/g, "$1$2")}`;

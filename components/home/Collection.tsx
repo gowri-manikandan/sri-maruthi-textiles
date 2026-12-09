@@ -73,7 +73,7 @@ export default function Collection({ lang, t, typeText }: Props) {
       <ul className={TOWEL_GRID_CLASS}>
         {HOMEPAGE_TOWELS.map((towel) => (
           <li key={towel.id} data-type={towel.type} hidden={!matches(towel)}>
-            <TowelCard towel={towel} t={t} typeLabel={typeText[towel.type].label} />
+            <TowelCard towel={towel} t={t} typeLabel={typeText[towel.type].label} lang={lang} />
           </li>
         ))}
       </ul>

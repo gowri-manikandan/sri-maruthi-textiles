@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import TowelPage from "@/components/towels/TowelPage";
-import { ACTIVE_TOWELS, getTowelBySlug, towelPath } from "@/data/products";
-import { alternatesFor, dictionaryFor } from "@/lib/i18n";
-import { isLocale } from "@/lib/locales";
+import { ACTIVE_TOWELS, getTowelBySlug, towelDescription, towelPath } from "@/data/products";
+import { alternatesFor, dictionaryFor, fill, type Dictionary } from "@/lib/i18n";
+import { draftRobots, isLocale, PUBLISHED_LOCALES } from "@/lib/locales";
 
 /**
- * /towels/<slug> — one page per active towel, English only for now.
+ * /towels/<slug> — one page per active towel, in each published language.
+ * Towel names, sizes, blends and colours stay English on purpose.
  * Switched-off towels are redirected to their type page in next.config.ts;
  * any other unknown slug is a 404.
  */
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export function generateStaticParams() {
-  return ACTIVE_TOWELS.map((towel) => ({ lang: "en", slug: towel.slug }));
+  return PUBLISHED_LOCALES.flatMap((lang) => ACTIVE_TOWELS.map((towel) => ({ lang, slug: towel.slug })));
 }
 
 export const dynamicParams = false;
@@ -21,32 +22,34 @@ export const dynamicParams = false;
 function find(lang: string, slug: string) {
   const towel = getTowelBySlug(slug);
   if (!isLocale(lang) || !towel || !towel.active) notFound();
-  return { towel, t: dictionaryFor(lang) };
+  return { locale: lang, towel, t: dictionaryFor(lang) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
-  const { towel, t } = find(lang, slug);
+  const { locale, towel, t } = find(lang, slug);
+  const p = t.towelPage;
   const path = towelPath(towel);
-  const description = `${towel.description}. ${t.towelPage.metaSuffix}`;
-  const shareDescription = `Size: ${towel.size} · ${towel.blend}. ${t.towelPage.metaSuffix}`;
+  const look = t.towelLooks[towel.id as keyof Dictionary["towelLooks"]];
+  const description = `${towelDescription(towel, look, t.collection.size)}. ${p.metaSuffix}`;
+  const shareDescription = `${fill(t.collection.size, { size: towel.size })} · ${towel.blend}. ${p.metaSuffix}`;
   return {
-    title: `${towel.name}, ${towel.size}`,
+    title: fill(p.metaTitle, { name: towel.name, size: towel.size }),
     description,
-    /* English only for now, so canonical without hreflang alternates. */
-    alternates: alternatesFor("en", path),
+    alternates: alternatesFor(locale, path),
     openGraph: {
       type: "website",
-      title: `${towel.name} | Sri Maruthi Textiles`,
+      title: fill(p.ogTitle, { name: towel.name }),
       description: shareDescription,
       url: path,
     },
     twitter: { card: "summary_large_image", title: towel.name, description: shareDescription },
+    ...draftRobots(locale, path),
   };
 }
 
 export default async function Page({ params }: Props) {
   const { lang, slug } = await params;
-  const { towel, t } = find(lang, slug);
-  return <TowelPage towel={towel} t={t} />;
+  const { locale, towel, t } = find(lang, slug);
+  return <TowelPage lang={locale} towel={towel} t={t} />;
 }
