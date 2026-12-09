@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PrivacyPage from "@/components/privacy/PrivacyPage";
 import { alternatesFor, dictionaryFor } from "@/lib/i18n";
-import { isLocale } from "@/lib/locales";
+import { draftRobots, isLocale } from "@/lib/locales";
 
-/** /privacy — what we keep and how to have it deleted. English only for now. */
+/** /privacy — what we keep and how to have it deleted. Each published language. */
 type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -18,11 +18,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: alternatesFor(lang, "/privacy"),
     openGraph: { title, description, url: "/privacy" },
+    ...draftRobots(lang, "/privacy"),
   };
 }
 
 export default async function Page({ params }: Props) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
-  return <PrivacyPage t={dictionaryFor(lang)} />;
+  return <PrivacyPage lang={lang} t={dictionaryFor(lang)} />;
 }

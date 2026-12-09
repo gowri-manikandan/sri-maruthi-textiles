@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AboutPage from "@/components/about/AboutPage";
 import { alternatesFor, dictionaryFor } from "@/lib/i18n";
-import { isLocale } from "@/lib/locales";
+import { draftRobots, isLocale } from "@/lib/locales";
 
 /** /about — the mill and the family behind it. The old /about-us URL redirects here. */
 type Props = { params: Promise<{ lang: string }> };
@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: p.metaDescription,
     alternates: alternatesFor(lang, "/about"),
     openGraph: { title: p.heading, description: p.metaDescription, url: "/about" },
+    ...draftRobots(lang, "/about"),
   };
 }
 

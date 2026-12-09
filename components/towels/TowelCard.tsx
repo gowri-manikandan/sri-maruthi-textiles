@@ -5,6 +5,7 @@ import Link from "next/link";
 import { EnquiryButton } from "@/components/towels/EnquiryButton";
 import { towelPath, typeInfo, type Towel } from "@/data/products";
 import { fill } from "@/lib/i18n";
+import { pageHref, type Locale } from "@/lib/locales";
 
 /** Grid used wherever towel cards are listed: 1 / 2 / 4 columns. */
 export const TOWEL_GRID_CLASS =
@@ -32,6 +33,7 @@ export function TowelCard({
   compact = false,
   eager = false,
   typeLabel,
+  lang = "en",
 }: {
   towel: Towel;
   t: CardText;
@@ -42,10 +44,12 @@ export function TowelCard({
   eager?: boolean;
   /** The type badge in the page's language; English from the data otherwise. */
   typeLabel?: string;
+  /** Page language: the card links to the towel page in it once published. */
+  lang?: Locale;
 }) {
   const Heading = headingLevel;
   const type = typeInfo(towel.type);
-  const href = towelPath(towel);
+  const href = pageHref(lang, towelPath(towel));
 
   return (
     <article className="card zoom flex h-full flex-col overflow-hidden rounded-card-sm border border-border bg-white">

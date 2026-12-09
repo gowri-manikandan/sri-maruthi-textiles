@@ -4,12 +4,16 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { TOWEL_GRID_CLASS, TowelCard } from "@/components/towels/TowelCard";
 import { matchesTowelSearch, TOWELS_BY_POPULARITY, type TowelType } from "@/data/products";
 import { fill, type Dictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/locales";
 
 type Props = {
+  lang: Locale;
   /** Limit to one type (type pages), or null for every active towel. */
   type: TowelType | null;
   t: Dictionary["collectionPage"];
-  cardT: { size: string; add: string; added: string };
+  cardT: { size: string; add: string; added: string; photoAlt?: string };
+  /** Type names in the page's language, for the card badges and search. */
+  typeText: Dictionary["towelTypes"];
 };
 
 /**
@@ -20,7 +24,7 @@ type Props = {
  * Searching only hides cards. The search box is disabled until the page is
  * interactive, so it never looks usable when it is not.
  */
-export default function CollectionBrowser({ type, t, cardT }: Props) {
+export default function CollectionBrowser({ lang, type, t, cardT, typeText }: Props) {
   const id = useId();
   const [query, setQuery] = useState("");
   const [ready, setReady] = useState(false);
@@ -31,8 +35,15 @@ export default function CollectionBrowser({ type, t, cardT }: Props) {
     [type],
   );
   const shown = useMemo(
-    () => new Set(towels.filter((towel) => matchesTowelSearch(towel, query)).map((towel) => towel.id)),
-    [towels, query],
+    () =>
+      new Set(
+        towels
+          .filter((towel) =>
+            matchesTowelSearch(towel, query, [typeText[towel.type].label, typeText[towel.type].plural]),
+          )
+          .map((towel) => towel.id),
+      ),
+    [towels, query, typeText],
   );
   const trimmed = query.trim();
 
@@ -91,7 +102,13 @@ export default function CollectionBrowser({ type, t, cardT }: Props) {
       <ul className={TOWEL_GRID_CLASS}>
         {towels.map((towel) => (
           <li key={towel.id} hidden={!shown.has(towel.id)}>
-            <TowelCard towel={towel} t={cardT} headingLevel="h2" />
+            <TowelCard
+              towel={towel}
+              t={cardT}
+              headingLevel="h2"
+              typeLabel={typeText[towel.type].label}
+              lang={lang}
+            />
           </li>
         ))}
       </ul>

@@ -33,6 +33,41 @@
       "description": "Natural unbleached cotton, in the colour cotton comes in."
     }
   },
+  "towelLooks": {
+    "pl-73146": "Solid colour with a narrow white stripe border at each end.",
+    "pl-4590": "A compact solid-colour towel with a white stripe border.",
+    "pl-70": "Solid colour with flat woven borders at both ends.",
+    "pl-90": "Solid colour with a double white stripe at each end.",
+    "pl-16001": "A larger solid-colour towel with a closely woven surface.",
+    "pl-18001": "Our largest solid-colour towel, with a thick woven border.",
+    "pl-190": "Two contrasting colours woven together, with a striped border.",
+    "ck-222-white": "Small checks on a white ground with a bold striped border.",
+    "ck-222-black": "Small checks with black lines and a striped border.",
+    "ck-888-black": "Large checks in two colours, outlined in black, with a striped border.",
+    "ck-888-white": "Large checks in two colours, outlined in white, with a striped border.",
+    "ck-555": "Checks woven from four colours, with a matching border.",
+    "ck-10001-d1": "Fine checks with a wide striped border.",
+    "ck-10001-d2": "Fine checks in a second colour arrangement, with a striped border.",
+    "ck-175": "A larger checked towel with a wide woven end border.",
+    "ck-15001": "Closely set checks with a striped border on a larger towel.",
+    "ck-120": "Even square checks with a neat striped border.",
+    "ck-150": "Bright checks with a striped border and stitched ends.",
+    "ck-12001": "Medium checks with a plain band at each end.",
+    "ck-3060-nis": "A patterned check with woven border bands.",
+    "ck-18001": "Our largest checked towel, with a wide striped border.",
+    "ck-3060-black": "Checks framed by a black border along the sides.",
+    "ck-70140-black": "A wide checked towel with black side borders.",
+    "wh-2040": "Our smallest white towel, with a single coloured stripe at each end.",
+    "wh-2346": "Plain white with a single red stripe near each end.",
+    "wh-2550": "Plain white with a coloured stripe at each end.",
+    "wh-2754": "Plain white with a coloured stripe and a flat woven hem.",
+    "wh-2001": "Crisp white with a single coloured stripe at each end.",
+    "wh-4001": "A larger white towel with a coloured stripe at each end.",
+    "wh-3060": "A larger white towel with a single coloured stripe.",
+    "wh-3468": "Our largest white towel, with a coloured stripe at each end.",
+    "kr-18001-printed": "Natural unbleached cotton with a small printed motif in one corner.",
+    "kr-18001": "Natural unbleached cotton, plain, in the colour cotton comes in."
+  },
   "header": {
     "wordmark": "Sri Maruthi Textiles",
     "tagline": "TIRUPPUR · SINCE 2005",
@@ -119,7 +154,11 @@
     "emptyType": "There are no {type} right now. Have a look at our other towels:",
     "metaTitle": "Cotton towels: {types}",
     "metaDescription": "Cotton towels from our family mill in Tiruppur: {types}. Add the ones you want and send the list on WhatsApp.",
-    "typeMetaDescription": "{count} from our family mill in Tiruppur. {description} Add the ones you want and send the list on WhatsApp."
+    "typeMetaDescription": "{count} from our family mill in Tiruppur. {description} Add the ones you want and send the list on WhatsApp.",
+    "typeMetaTitle": "{type}, wholesale from Tiruppur",
+    "typeCountOne": "1 {label} towel",
+    "typeCountMany": "{count} {plural}",
+    "listJoin": "{rest} and {last}"
   },
   "towelPage": {
     "typeEyebrow": "{type} towel",
@@ -135,7 +174,9 @@
     "related": "More {type}",
     "seeAllType": "See all {type}",
     "metaSuffix": "Add it to your enquiry or ask us for rates on WhatsApp.",
-    "ogAlt": "{name}, {size}, folded"
+    "ogAlt": "{name}, {size}, folded",
+    "metaTitle": "{name}, {size}",
+    "ogTitle": "{name} | Sri Maruthi Textiles"
   },
   "close": {
     "heading": "Look closely",
